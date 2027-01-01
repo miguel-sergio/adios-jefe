@@ -117,8 +117,8 @@ function aplica(g,m,sim){const p=g.p[g.t];
  if(m.a==='cap'){const id=g.q[m.s],q=g.p[m.j];p.c-=X[id].c;q.x.push(id);q.g+=X[id].v;g.q[m.s]=sim?null:g.x.pop()||null}}
 // Vender: la mitad de lo que costó, y queda de ganga para los demás
 function vende(g,j,id){const p=g.p[j];p.h.splice(p.h.indexOf(id),1);if(C[id].f==='A')p.g+=C[id].v;p.c+=mitad(id);g.ga={id,de:j,r:g.r}}
-// Empieza el mes del jugador de turno. d: lo que cambia su dinero; deuda: tiene que vender; libre: ha aguantado la dimisión
-function mes(g){const p=g.p[g.t],s=saldo(g,p),e={d:s};if(g.ga&&g.ga.de===g.t)g.ga=null;p.c+=s;
+// Empieza el mes del jugador de turno (el primero no se paga). d: lo que cambia su dinero; deuda: tiene que vender; libre: ha aguantado la dimisión
+function mes(g){const p=g.p[g.t],s=g.r===1?0:saldo(g,p),e={d:s};if(g.ga&&g.ga.de===g.t)g.ga=null;p.c+=s;
  if(p.d){if(s>=0)e.libre=1;else{p.d=0;e.vuelve=1}}if(p.c<0)e.deuda=1;return e}
 // Al aguantar uno, miran también los que dimitieron en su misma ronda: gana a quien más le sobre cada mes y, si empatan, quien más dinero tenga
 function libera(g){const t=g.t,k=[t];g.p.forEach((p,j)=>{if(j>t&&p.d&&saldo(g,p)>=0){p.c+=saldo(g,p);k.push(j)}});
@@ -270,7 +270,7 @@ async function elige(me){const {j,op}=G.el;let id;const sab=await sabe(me,j,d=>o
   id=await new Promise(r=>$('ov').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>r(b.dataset.o)));if(me!==tok)return 1;ov('');
  }else{pinta();msg(`${nm(j)} va por detrás y elige qué va a pasar...`);await wait(1300);if(me!==tok)return 1;id=iaElige(G,j,op)}
  anota(id);anuncia(G,id);G.el=null;guarda();if(!hum(j)){beep(660,.12,'square');beep(520,.2,'square',.14);return escena(`<span class="hoy">${nm(j)} va por detrás y ha elegido</span><h2>${NW[id].n}</h2><p>${efecto(id)}. Ocurrirá dentro de ${CF.aviso} meses.</p><div class="ad">${G.p.map((_,i)=>`<div><span>${tu(i)}, hoy</span>${impacto(id,i)}</div>`).join('')}</div>`,me)}}
-async function embargo(me,j){const p=G.p[j];while(p.c<0){if(rescate(p)){pinta();if(hum(j)){if(await escena(`<h2>Sin blanca</h2><p>No llegas a fin de mes y no tienes nada que vender. Tu madre te paga lo que falta. Te quedas a 0.</p>`,me))return 1}else{msg(`${p.nom} no tiene ni para pagar. Se queda a 0`);await wait(1300);if(me!==tok)return 1}break}
+async function embargo(me,j){const p=G.p[j];while(p.c<0){if(rescate(p)){pinta();if(hum(j)){if(await escena(`<h2>Sin blanca</h2><p>No llegas a fin de mes y no tienes nada que vender. El banco te perdona lo que falta. Te quedas a 0.</p>`,me))return 1}else{msg(`${p.nom} no tiene ni para pagar. Se queda a 0`);await wait(1300);if(me!==tok)return 1}break}
   const de=-p.c;let id;beep(196,.3,'sawtooth');beep(147,.5,'sawtooth',.2);
   const sab=await sabe(me,j,d=>p.h.includes(d),`${p.nom} no llega a fin de mes y tiene que vender...`);if(me!==tok)return 1;if(sab)id=sab;else if(hum(j)){tiembla(j);ov(`<div class="sh"><span class="hoy">Embargo</span><h2>No llegas a fin de mes</h2><p>${solo()?'':p.nom+', t'}${solo()?'T':''}e faltan ${de}. Vende algo a mitad de precio. Tus rivales podrán quedárselo.</p>${[...new Set(p.h)].map(i=>`<button class="li ve" data-v="${i}">${art(i)}<span>${C[i].n}<br><small>${C[i].f==='A'?`Gastarás ${C[i].v} más`:`Pierdes ${C[i].v} al mes`}</small></span><b>+${mitad(i)}</b></button>`).join('')}</div>`);
    id=await new Promise(r=>$('ov').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>r(b.dataset.v)));if(me!==tok)return 1;ov('')}
@@ -282,7 +282,7 @@ async function turno(cobrado){const me=++tok,j=G.t,p=G.p[j],y=yoj(j);libre=0;if(
   const e=mes(G);G.cob=1;
   if(e.libre){libera(G);borra();[523,659,784,1046].forEach((f,i)=>beep(f,.3,'triangle',i*.13));pinta();if(await escena(hoja(p.nom,'ACEPTADA','si')+`<h2>${y?'Has aguantado':`${p.nom} ha aguantado`}</h2>`,me,1700))return;return final()}
   if(e.vuelve){guarda();pinta();[392,330,262,196].forEach((f,i)=>beep(f,.25,'sawtooth',i*.2));if(await escena(hoja(p.nom,'DENEGADA','no')+`<h2>${y?'Vuelves':p.nom+' vuelve'} a la oficina</h2><p>${y?'Te faltan':'Le faltan'} ${-e.d} este mes. Con el rabo entre las piernas.</p>`,me))return;p.ult='Ha vuelto a la oficina'}
-  await wait(250);if(me!==tok)return;pinta();flota(j,e.d);beep(e.d<0?240:700,.15);msg(y?`Pagas el mes: ${p.c-e.d} → ${sg(p.c).replace('+','')}`:`${p.nom} paga el mes: ${p.c-e.d} → ${sg(p.c).replace('+','')}`);guarda();await wait(hum(j)?700:900);if(me!==tok)return}
+  if(G.r===1)guarda();else{await wait(250);if(me!==tok)return;pinta();flota(j,e.d);beep(e.d<0?240:700,.15);msg(y?`Pagas el mes: ${p.c-e.d} → ${sg(p.c).replace('+','')}`:`${p.nom} paga el mes: ${p.c-e.d} → ${sg(p.c).replace('+','')}`);guarda();await wait(hum(j)?700:900);if(me!==tok)return}}
  if(p.c<0&&await embargo(me,j))return;
  const sab=await sabe(me,j,d=>jugadas(G).some(m=>m.a===d.a&&m.s===d.s&&m.j===d.j),`Le toca a ${p.nom}...`);if(me!==tok)return;if(sab)return hago({...sab});
  if(hum(j)){libre=1;pinta();const d=G.p.find((q,i)=>q.d&&i!==j);msg(d?`¡${d.nom} se va! Es tu oportunidad de pararle`:solo()?'Elige una sola cosa':`${p.nom}, elige una sola cosa`);return}
@@ -345,7 +345,7 @@ const nomb=n=>esc(String(n||'').slice(0,10))||'Jugador';
 const valeG=g=>g&&typeof g.id==='string'&&Number.isInteger(g.sd)&&Array.isArray(g.pl)&&g.pl.length>1&&g.pl.length<4&&g.pl.every(x=>Array.isArray(x)&&typeof x[0]==='string')&&g.pl.some(x=>x[0]===uid);
 function oye(){for(const p of gente()){const {g,l}=p.presence;if(!valeG(g)||!Array.isArray(l))continue;
   if(net?.g.id===g.id){if(l.length>L.length)L=structuredClone(l)}
-  else if(!hecho.has(g.id)&&(p.presence.e==='juega'||get(ON,0)?.g?.id===g.id)&&(bus||net&&!L.length&&g.id<net.g.id)){const a=get(ON,0);arranca(g,l,a&&a.g.id===g.id?a:0);return}}
+  else if(!hecho.has(g.id)&&(p.presence.e==='juega'||get(ON,0)?.g?.id===g.id)&&(bus||net&&!L.length&&g.id<net.g.id)){if(g.v!==V){if(bus){bus=null;espera('Uno de los dos tiene una versión antigua del juego. Cerrad la página, volved a tocar el enlace y empezad otra vez.')}return}const a=get(ON,0);arranca(g,l,a&&a.g.id===g.id?a:0);return}}
  if(bus)espera()}
 function arranca(g,l,a){bus=null;tut=0;net={g:structuredClone(g)};L=structuredClone(a&&a.L.length>l.length?a.L:l);
  if(a){G=a.G;rs=G.rs}else{rs=g.sd;G=nuevo(g.pl.length);G.k=0;g.pl.forEach((x,i)=>Object.assign(G.p[i],{uid:x[0],nom:nomb(x[1]),tipo:x[0]===uid?'h':'r'}))}
@@ -353,15 +353,14 @@ function arranca(g,l,a){bus=null;tut=0;net={g:structuredClone(g)};L=structuredCl
 function sal(){bus=null;if(!net&&!sala)return;net=null;rs=null;L=[];di({e:'fuera'})}
 function cuelga(){sala?.fin();sala=null;cod='';if(location.hash)history.replaceState(null,'',location.pathname)}
 const rivales=a=>a.g.pl.filter(x=>x[0]!==uid).map(x=>{const t=document.createElement('i');t.innerHTML=nomb(x[1]);return t.textContent}).join(' y ');
-let invi=0;
+let invi=0,t0=0;const V=2;
 function espera(t){const o=lista(),url=location.origin+location.pathname+'#'+cod;
- const h=t?`<p>${t}</p>`:!sala?.on()?'<p class="esp">Conectando...</p>':`${invi||o.length?'':'<button class="p" id="lwa">Enviar invitación</button><p>Mándale el enlace por WhatsApp. Solo tiene que tocarlo.</p>'}<div class="sl">${[get('aj-yo',''),...o.map(p=>p.presence.n)].map((n,i)=>`<div class="seat"><b>${nomb(n)}${i?'':' (tú)'}</b></div>`).join('')}</div>${o.length?`<button class="p" id="lgo">Empezar ${o.length>1?'los 3':'con '+nomb(o[0].presence.n)}</button>${o.length<2&&!invi?'<button class="o" id="lwa">Invitar a alguien más</button>':''}`:`<p class="esp">${invi?'Esperando a quien te ha invitado...':'Esperando a que entre...'}</p>`}`;
+ const h=t?`<p>${t}</p>`:!sala?.on()?Date.now()-t0>12000?'<p>No se puede conectar. Prueba con otra red (wifi o datos). Lo sigo intentando.</p>':'<p class="esp">Conectando...</p>':`${invi||o.length?'':'<button class="p" id="lwa">Enviar invitación</button><p>Mándale el enlace por WhatsApp. Solo tiene que tocarlo.</p>'}<div class="sl">${[get('aj-yo',''),...o.map(p=>p.presence.n)].map((n,i)=>`<div class="seat"><b>${nomb(n)}${i?'':' (tú)'}</b></div>`).join('')}</div>${o.length?`<button class="p" id="lgo">Empezar ${o.length>1?'los 3':'con '+nomb(o[0].presence.n)}</button>${o.length<2&&!invi?'<button class="o" id="lwa">Invitar a alguien más</button>':''}`:`<p class="esp">${invi?'Esperando a quien te ha invitado...':'Esperando a que entre...'}</p>`}`;
  if($('lx').dataset.h===h)return;$('lx').innerHTML=h;$('lx').dataset.h=h;
  if($('lwa'))$('lwa').onclick=async()=>{const b=$('lwa'),x='¿Jugamos a Adiós, jefe? Toca el enlace:';if(navigator.share)try{await navigator.share({text:x,url});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);b.textContent='Enlace copiado. Pégalo en WhatsApp'}catch{b.insertAdjacentHTML('afterend','<input id="lur" readonly>');$('lur').value=url;$('lur').select()}};
- if($('lgo'))$('lgo').onclick=()=>{const q=lista();if(!q.length)return espera();const pl=shuf([[uid,get('aj-yo','')],...q.map(p=>[p.id,String(p.presence.n||'').slice(0,10)])]);arranca({id:Date.now().toString(36)+uid.slice(0,4),sd:Math.random()*2**31|0,pl},[],0)}}
-async function entra(c,inv){tok++;sal();if(sala&&sala.cod!==c)cuelga();cod=c;invi=inv;history.replaceState(null,'','#'+c);rs=null;ov('');show('lobby');$('ln').value=get('aj-yo','')||'';$('lh').textContent=inv?'Te han invitado a jugar':'Cada uno en su móvil';bus=1;
- if(!sala){espera('Conectando...');let s;try{s=await canal(c)}catch{if(cod===c)espera('No se puede conectar. Comprueba que tienes internet y vuelve a intentarlo.');return}if(cod!==c||sala)return s.fin();sala=s;s.onPeers(oye);
-  setTimeout(()=>{if(bus&&sala===s&&!s.on())espera('No se puede conectar. Prueba con otra red (wifi o datos) y vuelve a intentarlo.')},15000)}
+ if($('lgo'))$('lgo').onclick=()=>{const q=lista();if(!q.length)return espera();const pl=shuf([[uid,get('aj-yo','')],...q.map(p=>[p.id,String(p.presence.n||'').slice(0,10)])]);arranca({id:Date.now().toString(36)+uid.slice(0,4),sd:Math.random()*2**31|0,v:V,pl},[],0)}}
+async function entra(c,inv){tok++;sal();if(sala&&sala.cod!==c)cuelga();cod=c;invi=inv;history.replaceState(null,'','#'+c);rs=null;ov('');show('lobby');$('ln').value=get('aj-yo','')||'';$('lh').textContent=inv?'Te han invitado a jugar':'Cada uno en su móvil';bus=1;t0=Date.now();
+ if(!sala){espera('Conectando...');let s;try{s=await canal(c)}catch{if(cod===c)espera('No se puede conectar. Comprueba que tienes internet y vuelve a intentarlo.');return}if(cod!==c||sala)return s.fin();sala=s;s.onPeers(oye);}
  di({u:uid,n:get('aj-yo','')||'',e:'espera',g:null,l:null});oye()}
 const lejos=()=>entra(cod||b64(crypto.getRandomValues(new Uint8Array(12))),cod?invi:0);
 async function sigue(){const a=get(ON,0);if(!a)return home();await entra(a.c,0);if(net||!sala)return;const b=get(ON,0);if(b)arranca(b.g,[],b),oye()}
@@ -377,9 +376,9 @@ $('quit').onclick=()=>{const h=$('ov').classList.contains('on');if(h)return;ov('
 
 // ---------- Tutorial ----------
 const vis=q=>[...document.querySelectorAll(q)].find(e=>e.getClientRects().length);
-function tutG(){const g=nuevo(2);g.m=['garaje','tupper','turis','index','kebab'];for(const t in g.d)g.d[t]=g.d[t].filter(i=>!g.m.includes(i)&&i!=='trastero');g.q=['gym','boda'];g.x=g.x.filter(i=>!g.q.includes(i));g.nb=g.nb.filter(i=>i!=='L'&&i!=='B').concat(['B','L']);
- g.p[1].h=['trastero'];g.p[1].c=17;g.guion=[{a:'work'},{a:'buy',s:4},{ven:'kebab'},{a:'work'}];return g}
-async function tutorial(){const id=++tid,TOT=14;tut=1;let n=0;const co=$('co'),fin=()=>{if(id!==tid)throw'fin'};
+function tutG(){const g=nuevo(2);g.m=['vending','tupper','turis','index','kebab'];for(const t in g.d)g.d[t]=g.d[t].filter(i=>!g.m.includes(i)&&i!=='trastero'&&i!=='garaje');g.q=['gym','boda'];g.x=g.x.filter(i=>!g.q.includes(i));g.nb=g.nb.filter(i=>i!=='L'&&i!=='B').concat(['B','L']);
+ g.p[1].h=['garaje','trastero'];g.p[1].c=16;g.guion=[{a:'buy',s:4},{ven:'kebab'},{a:'work'}];return g}
+async function tutorial(){const id=++tid,TOT=13;tut=1;let n=0;const co=$('co'),fin=()=>{if(id!==tid)throw'fin'};
  const hasta=async(f,lib)=>{co.innerHTML=lib?'':'<i class="x" style="inset:0"></i>';for(;;){fin();const v=f();if(v)return v;await wait(90)}};
  const tip=async(q,t,x,toca)=>{n++;let el=q?await hasta(()=>vis(q)):null,ok=0;if(el){el.scrollIntoView({block:'nearest'});await wait(150);fin()}
   co.innerHTML='<i></i><i></i><i></i><i></i>'+(toca?'':'<i class="x" style="inset:0"></i>')+(q?'<div class="ho"></div>':'')+`<div class="bu" role="dialog" aria-label="Tutorial"><h3>${t}</h3><p>${x}</p><div class="fo"><button class="s">Salir</button><span>${n} de ${TOT}</span>${toca?'<span style="width:50px"></span>':'<button class="ne p">Siguiente</button>'}</div></div>`;
@@ -391,20 +390,18 @@ async function tutorial(){const id=++tid,TOT=14;tut=1;let n=0;const co=$('co'),f
  try{
   empieza([{nom:'Tú',tipo:'h'},{nom:'Paco',tipo:'m'}],tutG());await mio(1);
   await tip('.me','Tu objetivo: dimitir','Vivir te cuesta <b>10 cada mes</b>, una casilla por cada 1. Cuando tus inversiones paguen las 10, podrás dejar el trabajo.');
-  await tip('.me .q','Llega a fin de mes','Tienes 10, pero el mes que viene pagas 10 y <b>te quedarán 0</b>. Si ese número baja de 0, te embargan. Es lo primero que hay que mirar.');
-  await tip('#work','Trabaja','En cada turno haces <b>una sola cosa</b>. Trabajar te da 20. <b>Tócalo.</b>',1);
-  await mio(2);
-  await tip('#mk [data-s="3"]','Invierte','Has pagado el mes y te quedan 20. Este fondo cuesta 10 y paga 2 de tus gastos <b>todos los meses</b>. <b>Tócalo.</b>',1);
+  await tip('.me .q','Llega a fin de mes','Empiezas con 20. El mes que viene pagas 10 y <b>te quedarán 10</b>. Si ese número baja de 0, te embargan. Es lo primero que hay que mirar.');
+  await tip('#mk [data-s="3"]','Invierte','En cada turno haces <b>una sola cosa</b>. Este fondo cuesta 10 y paga 2 de tus gastos <b>todos los meses</b>. <b>Tócalo.</b>',1);
   await tip('.ad','No tienes que calcular','Aquí ves qué cambia si lo compras. Te quedarán 2 tras pagar: justo, pero llegas.');
   await tip('#buy','Cómpralo','Cada compra te acerca a dimitir, pero te deja sin colchón.',1);
-  await tip('.ops','Quien va por detrás, elige','Cada tres meses, <b>el que va peor decide qué desgracia ocurre</b>. Ahora eres tú. Paco tiene un trastero y tú tienes un fondo de bolsa. <b>Elige una.</b>',1);
+  await mio(2);
+  await tip('#work','Ahora, trabaja','Has pagado 8 y te quedan 2. El mes que viene pagas otros 8: si no trabajas, te embargan. Trabajar te da 20. <b>Tócalo.</b>',1);
+  await tip('.ops','Quien va por detrás, elige','Cada tres meses, <b>el que va peor decide qué desgracia ocurre</b>. Ahora eres tú. Paco tiene un garaje y un trastero, y tú tienes un fondo de bolsa. <b>Elige una.</b>',1);
   await mio(3);
   await tip('#news','Todos lo ven venir','Ocurrirá dentro de dos meses. Tocando aquí ves a quién hace daño.');
-  await tip('#work','Ahora, trabaja','Tienes 2 y el mes que viene pagas 8. Si no trabajas, te embargan. <b>Tócalo.</b>',1);
-  await mio(4);
   await tip('.ga','¡Han embargado a Paco!','Gastó demasiado, no llegó a fin de mes y tuvo que vender sus kebabs. <b>Son tuyos a mitad de precio. Tócalos.</b>',1);
   await tip('#buy','Quédatelos','A ti te puede pasar lo mismo.',1);
-  await mio(5);
+  await mio(4);
   await tip('#cap','Fastidiar al rival','Le pagas un capricho y <b>gastará más todos los meses</b>. Guárdalo para cuando vaya a irse.');
   await tip('.ri','Vigila a tu rival','Aquí ves cuánto le falta y qué ha hecho. Si lo tocas, ves todo lo que tiene.');
   await tip(null,'Dimitir no es tan fácil','Cuando tus inversiones paguen todo, aparecerá el botón <b>Dimitir</b>. Lo anuncias y tienes que aguantar hasta tu próximo mes, con todos yendo a por ti. Si fallas, vuelves a la oficina.<br><br>Ahora, tú: te quedan 2, así que empieza por trabajar.');co.innerHTML='';
