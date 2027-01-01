@@ -207,7 +207,9 @@ return {art,ART}})();
 {
 const $=i=>document.getElementById(i),wait=t=>new Promise(r=>setTimeout(r,prisa()?0:t)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const SV='aj-save2',ON='aj-on',prisa=()=>net&&G&&L.length-G.k>3;let net=null,L=[],G,tok=0,tut=0,tid=0,N=2,yo='Lola',tipo=['h','m','m'],libre=0,ac,mute=0,verJ=0;const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const get=(q,d)=>{try{return JSON.parse(localStorage.getItem(q))??d}catch{return d}},put=(q,v)=>{if(tut)return;try{v==null?localStorage.removeItem(q):localStorage.setItem(q,JSON.stringify(v))}catch{}};
+// ?p=2 en la dirección: otro jugador en el mismo navegador, para probar
+const PX=/[?&]p=(\w)/.exec(location.search)?.[1]||'';
+const get=(q,d)=>{try{return JSON.parse(localStorage.getItem(q+PX))??d}catch{return d}},put=(q,v)=>{if(tut)return;try{v==null?localStorage.removeItem(q+PX):localStorage.setItem(q+PX,JSON.stringify(v))}catch{}};
 mute=get('aj-mute',0);
 function beep(f,t=.12,ty='triangle',d=0){if(mute)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t)}catch{}}
 const caja=()=>{beep(988,.09,'square');beep(1319,.2,'square',.08)};
@@ -352,7 +354,7 @@ function sal(){bus=null;if(!net&&!sala)return;net=null;rs=null;L=[];di({e:'fuera
 function cuelga(){sala?.fin();sala=null;cod='';if(location.hash)history.replaceState(null,'',location.pathname)}
 const rivales=a=>a.g.pl.filter(x=>x[0]!==uid).map(x=>{const t=document.createElement('i');t.innerHTML=nomb(x[1]);return t.textContent}).join(' y ');
 let invi=0;
-function espera(t){const o=lista(),url=location.href.split('#')[0]+'#'+cod;
+function espera(t){const o=lista(),url=location.origin+location.pathname+'#'+cod;
  const h=t?`<p>${t}</p>`:!sala?.on()?'<p class="esp">Conectando...</p>':`${invi||o.length?'':'<button class="p" id="lwa">Enviar invitación</button><p>Mándale el enlace por WhatsApp. Solo tiene que tocarlo.</p>'}<div class="sl">${[get('aj-yo',''),...o.map(p=>p.presence.n)].map((n,i)=>`<div class="seat"><b>${nomb(n)}${i?'':' (tú)'}</b></div>`).join('')}</div>${o.length?`<button class="p" id="lgo">Empezar ${o.length>1?'los 3':'con '+nomb(o[0].presence.n)}</button>${o.length<2&&!invi?'<button class="o" id="lwa">Invitar a alguien más</button>':''}`:`<p class="esp">${invi?'Esperando a quien te ha invitado...':'Esperando a que entre...'}</p>`}`;
  if($('lx').dataset.h===h)return;$('lx').innerHTML=h;$('lx').dataset.h=h;
  if($('lwa'))$('lwa').onclick=async()=>{const b=$('lwa'),x='¿Jugamos a Adiós, jefe? Toca el enlace:';if(navigator.share)try{await navigator.share({text:x,url});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);b.textContent='Enlace copiado. Pégalo en WhatsApp'}catch{b.insertAdjacentHTML('afterend','<input id="lur" readonly>');$('lur').value=url;$('lur').select()}};
