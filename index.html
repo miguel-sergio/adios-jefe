@@ -166,10 +166,12 @@ function valor(g,w,S){const f=e=>{const h=copia(g);h.st=w;h.sj=S;if(e)evento(h,e
 const manos=g=>{const m=g.mano,n=ncar(g);return n===0?[[]]:n===1?m.map(i=>[i]):[[m[0],m[1]],[m[0],m[2]],[m[1],m[2]]]};
 // Juego de suma cero por jugada ficticia: reparte probabilidades entre las opciones de los dos
 function mezcla(g,N=300){const W=jugadas(g),K=manos(g),T=W.map(w=>K.map(k=>valor(g,w,k))),a=W.map(()=>0),b=K.map(()=>0),sa=[...a],sb=[...b];let x=0,y=0;
- for(let n=0;n<N;n++){x=sa.indexOf(Math.max(...sa));a[x]++;for(let k=0;k<b.length;k++)sb[k]+=T[x][k];y=sb.indexOf(Math.min(...sb));b[y]++;for(let k=0;k<a.length;k++)sa[k]+=T[k][y]}return {W,K,a,b,T,v:Math.max(...sa)/N}}
+ for(let n=0;n<N;n++){x=sa.indexOf(Math.max(...sa));a[x]++;for(let k=0;k<b.length;k++)sb[k]+=T[x][k];y=sb.indexOf(Math.min(...sb));b[y]++;for(let k=0;k<a.length;k++)sa[k]+=T[k][y]}return {W,K,a,b,T,v:Math.max(...sa)/N,sa:sa.map(x=>x/N)}}
 const sorteo=p=>{let t=Math.random()*p.reduce((a,b)=>a+b,0);for(let i=0;i<p.length;i++)if((t-=p[i])<0)return i;return p.length-1};
 const plano=(p,r)=>{const s=p.reduce((a,b)=>a+b,0);return p.map(x=>x/s*(1-r)+r/p.length)};
-function iaT(g,r=0){if(g.ver&&g.sj.length&&Math.random()>=r){const W=jugadas(g),v=W.map(w=>valor(g,w,g.sj));return W[v.indexOf(Math.max(...v))]}const {W,a}=mezcla(g);return W[sorteo(plano(a,r))]}
+function iaT(g,r=0){if(g.ver&&g.sj.length&&Math.random()>=r){const W=jugadas(g),v=W.map(w=>valor(g,w,g.sj));return W[v.indexOf(Math.max(...v))]}const {W,a,sa,v}=mezcla(g);
+ // Con el hartazgo al máximo, se planta si no pierde casi nada por hacerlo
+ const p=W.findIndex(w=>w.a==='planta');if(p>=0&&!g.d&&g.H>=CF.tope&&v-sa[p]<.1)return W[p];return W[sorteo(plano(a,r))]}
 function iaJ(g,r=0){const {K,b}=mezcla(g);return K[sorteo(plano(b,r))]}
 function iaChiva(g,r=0){if(Math.random()<r)return g.sj;const {W,K,a,T}=mezcla(g),p=W.map((w,i)=>a[i]*(tipoT(w)===g.chi?.75:.125)),v=K.map((_,k)=>p.reduce((s,x,i)=>s+x*T[i][k],0));return K[v.indexOf(Math.min(...v))]}
 function iaGasta(g,r=0){const o=gastos(g);if(!o.length)return null;if(Math.random()<r)return Math.random()<.5?o[Math.random()*o.length|0]:null;
@@ -399,11 +401,11 @@ async function bucle(){const me=++tok;libre=0;for(;;){guarda();pinta();let d,e;
   if(!G.h.length){const a=foto(G);G.c=0;G.f='jefe';if(await escena(me,{id:'embargo',h:'Sin blanca',p:`${T()} no tiene nada que vender. El banco le perdona lo que falta, por esta vez.`,mal:1,a,b:foto(G)}))return;continue}
   d=await decide(me,0,i=>G.h.includes(i),`${T()} no llega a fin de mes y tiene que vender...`,()=>iaV(G),pideV);if(me!==tok)return;if(await narra(me,[vende(G,d)]))return}
  else if(G.f==='jefe'){const gu=tut&&G.guion?.[0];if(gu?.m)G.mano=[...gu.m];
-  d=await decide(me,1,x=>x.k==='juega'?valeJ(G,x.c):valeG2(x),G.blk?`${B()} no puede hacer nada este mes...`:G.d?`${B()} prepara su última jugada...`:`${B()} está tramando algo...`,()=>{if(gu?.j)return {k:'juega',c:[gu.j]};const x=tut?null:iaGasta(G,.08);return x||{k:'juega',c:iaJ(G,.25)}},pideJ);if(me!==tok)return;
+  d=await decide(me,1,x=>x.k==='juega'?valeJ(G,x.c):valeG2(x),G.blk?`${B()} no puede hacer nada este mes...`:G.d?`${B()} prepara su última jugada...`:`${B()} está tramando algo...`,()=>{if(gu?.j)return {k:'juega',c:[gu.j]};const x=tut?null:iaGasta(G,.02);return x||{k:'juega',c:iaJ(G,.1)}},pideJ);if(me!==tok)return;
   if(d.k==='juega'){G.sj=[...d.c];G.f='trab'}else if(await narra(me,[gasta(G,d)]))return}
- else if(G.f==='trab'){d=await decide(me,0,w=>jugadas(G).some(m=>m.a===w.a&&m.s===w.s),G.d?`${T()} cruza los dedos...`:`Jugada lista. ¿Qué hará ${T()}?`,()=>{const t=tut&&G.guion?.[0]?.t;return t&&jugadas(G).some(m=>m.a===t.a&&m.s===t.s)?t:iaT(G,.12)},pideT);if(me!==tok)return;G.st=d;if(tut){const gu=G.guion?.shift();G.gue=gu?.e}
+ else if(G.f==='trab'){d=await decide(me,0,w=>jugadas(G).some(m=>m.a===w.a&&m.s===w.s),G.d?`${T()} cruza los dedos...`:`Jugada lista. ¿Qué hará ${T()}?`,()=>{const t=tut&&G.guion?.[0]?.t;return t&&jugadas(G).some(m=>m.a===t.a&&m.s===t.s)?t:iaT(G,0)},pideT);if(me!==tok)return;G.st=d;if(tut){const gu=G.guion?.shift();G.gue=gu?.e}
   if(hay(G,'pelota')&&!G.ver&&G.sj.length){chiva(G);if(tut)G.chi=tipoT(d);G.f='chiva'}else sigueT()}
- else if(G.f==='chiva'){d=await decide(me,1,x=>x.k==='juega'&&valeJ(G,x.c),`El pelota entra en el despacho de ${B()}...`,()=>({k:'juega',c:iaChiva(G,.1)}),pideC);if(me!==tok)return;G.sj=[...d.c];sigueT()}
+ else if(G.f==='chiva'){d=await decide(me,1,x=>x.k==='juega'&&valeJ(G,x.c),`El pelota entra en el despacho de ${B()}...`,()=>({k:'juega',c:iaChiva(G,0)}),pideC);if(me!==tok)return;G.sj=[...d.c];sigueT()}
  else if(G.f==='evento'){d=await decide(me,0,x=>G.op.includes(x),`¡${T()} se planta!`,()=>G.gue||iaEv(G),pideE);if(me!==tok)return;G.f='res';if(await narra(me,[evento(G,d)]))return}
  else if(G.f==='res'){const ev=resuelve(G);G.f=G.asc?'asc':'cierra';if(await narra(me,ev))return}
  else if(G.f==='asc'){d=await decide(me,0,x=>x===0||x===1,vista?`Le ofreces un ascenso a ${T()}...`:'Te ofrecen un ascenso...',()=>iaAsc(G)?1:0,pideA);if(me!==tok)return;G.f='cierra';if(await narra(me,[asciende(G,d)]))return}
