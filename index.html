@@ -68,7 +68,7 @@ button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5}b
 .big{text-align:center}.big .let{text-align:left}.big .ad{text-align:left}.mon{width:120px;height:120px;margin:12px auto;position:relative;transform-style:preserve-3d;animation:mo 1.7s cubic-bezier(.2,.6,.3,1) both}.mon i{position:absolute;inset:0;border-radius:50%;background:var(--go);border:6px solid #b98a22;display:grid;place-items:center;font:800 42px Archivo,Arial,sans-serif;backface-visibility:hidden}.mon i+i{transform:rotateY(180deg);background:#b9beb6;border-color:#7e867d}@keyframes mo{from{transform:rotateY(0)}to{transform:rotateY(var(--g))}}@media (prefers-reduced-motion:reduce){.mon{transform:rotateY(var(--g))}}
 #rd{display:flex;align-items:center;gap:10px;white-space:nowrap}.ms{display:flex;gap:3px}.ms i{width:8px;height:8px;border-radius:50%;background:#ffffff30}.ms i.f{background:#8fb5a6}.ms i.a{background:var(--go)}
 #ofi{border-radius:14px;overflow:hidden}#ofi svg{width:100%}#ow{transition:transform 1.1s cubic-bezier(.4,0,.2,1)}#meta{font-size:19px;line-height:1.2;text-align:center}#meta b{color:var(--go)}
-#har{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:15px}.hb{display:flex;gap:4px}.hb i{width:24px;height:11px;border-radius:3px;background:#ffffff26}.hb i.f{background:#e0603f}#har.al span:first-child{color:#ffb59c}
+#har{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:15px}.hb{display:flex;gap:4px}.hb i{width:24px;height:11px;border-radius:3px;background:#ffffff26}.hb i.f{background:#e0603f}#har.al span:first-child{color:#ffb59c}#har{min-height:34px;cursor:pointer}#har b{font-weight:800}.hb{flex:none}.hb i{width:19px!important}.hb i.u{box-shadow:0 0 0 2px var(--go)}.esc small{font-size:16px!important;font-weight:700;color:var(--k)!important;background:#e8e1cf;border-radius:8px;margin:2px 18px 0;padding:11px}
 #din{background:var(--pa);color:var(--k);border-radius:12px;padding:7px 12px;display:grid;grid-template-columns:.8fr 1.1fr 1fr;gap:6px;position:relative}#din>span:not(.fl){font-size:14px;color:var(--mu);line-height:1.2;padding:2px 6px;margin-left:-6px;border-radius:8px}#din .al{background:#f6d9d2;color:#7d241b}#din b{display:block;font-size:23px;line-height:1.1;color:var(--k);font-weight:800}#din b.m{color:var(--re)}#din b.g{color:var(--gr)}
 #hist{font-size:15px;line-height:1.3;color:#cfdcd6}#hist p:last-child{color:var(--pa)}#zona h3{font-size:16px;margin-bottom:7px}
 .tj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cj{background:#2b3340;color:var(--pa);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;padding:0;min-height:0;text-align:left;font-weight:500}.cj .b{display:grid;gap:4px;padding:6px 8px 9px;font-size:13px;line-height:1.2;align-content:start}.cj .b>b{font-size:14px;line-height:1.12}.et{justify-self:start;border-radius:4px;padding:2px 5px;font-size:13px;font-weight:700;color:#fff;margin-left:-2px}.cj .hh{color:#ffb59c;font-weight:600}button.cj{box-shadow:0 0 0 2px var(--go)}:root{--go2:#8a6a14}
@@ -254,7 +254,7 @@ function pinta(){const q=saldo(G),f=falta(G),qd=G.c+q,y=vista===0;
  $('rd').innerHTML=`Mes ${Math.min(G.r,CF.meses)} de ${CF.meses}<span class="ms">${Array.from({length:CF.meses},(_,i)=>`<i class="${i+1<G.r?'f':i+1===G.r?'a':''}"></i>`).join('')}</span>`;
  oficinaPinta();
  $('meta').innerHTML=G.d?`<b>${y?'Has':T()+' ha'} dimitido.</b> ${y?'Aguanta este mes y eres libre':'Si aguanta este mes, se va'}`:f?`${y?'Te':'A '+T()+' le'} faltan <b>${f} al mes</b>${y?' para poder irte':''}`:`<b>${y?'¡Ya puedes':T()+' ya puede'} dimitir!</b>`;
- $('har').innerHTML=`<span>Hartazgo${G.H>=CF.plante?': puede plantarse':''}</span><span class="hb">${Array.from({length:CF.tope},(_,i)=>`<i class="${i<G.H?'f':''}"></i>`).join('')}</span>`;$('har').className=G.H>=CF.plante?'al':'';
+ const lq=CF.plante-G.H;$('har').innerHTML=`<span>${y?'Tu hartazgo':'Su hartazgo'}: <b>${G.H}</b>. ${lq>0?`Con ${CF.plante} ${y?'puedes':'puede'} plantar${y?'te':'se'}`:y?`¡Ya puedes plantarte!`:'¡Ya puede plantarse!'}</span><span class="hb">${Array.from({length:CF.tope},(_,i)=>`<i class="${i<G.H?'f':''} ${i===CF.plante-1?'u':''}"></i>`).join('')}</span>`;$('har').className=lq>0?'':'al';
  $('din').innerHTML=`<span>${y?'Tienes':'Tiene'}<b>${num(G.c)}</b></span><span>Mes que viene<b class="${q<0?'m':'g'}">${sg(q)}</b></span><span class="${qd<0?'al':''}">${y?'Te quedarán':'Le quedarán'}<b class="${qd<0?'m':''}">${num(qd)}</b></span>`;
  $('hist').innerHTML=(G.hi||[]).slice(-2).map(x=>`<p>${x}</p>`).join('')||`<p>Lunes, nueve de la mañana. ${T()} sueña con no volver.</p>`;
  $('zona').innerHTML='';$('mk').innerHTML='';$('act').innerHTML='';$('act').dataset.n=1}
@@ -263,15 +263,17 @@ function mercado(toca){$('mk').innerHTML=G.m.map((id,s)=>{if(!id)return '<div cl
  $('mk').querySelector('.mio').onclick=()=>{ov(`<div class="sh"><h2>${vista===0?'Lo que tienes':'Lo que tiene '+T()}</h2><p>Gastos: ${G.g} al mes. Sus inversiones pagan ${renta(G)}.</p>${G.h.map(i=>`<div class="li">${art(i)}<span>${C[i].n}</span><b>${C[i].f==='A'?'Gasto −':i===G.mr?'0 de +':'+'}${C[i].v}</b></div>`).join('')}<button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')};
  return $('mk').querySelectorAll('[data-s]')}
 
+$('har').onclick=()=>{if($('ov').classList.contains('on'))return;ov(`<div class="sh">${art('planta')}<h2>Hartazgo</h2><p>Cada vez que el jefe le hace una faena al trabajador, el hartazgo sube.</p><p>Con ${CF.plante} o más, el trabajador puede <b>plantarse</b> en lugar de trabajar o invertir. Entonces:</p><p>1. Cobra ${CF.hx} por cada punto.<br>2. La jugada del jefe de ese mes no sirve.<br>3. El hartazgo vuelve a 0.</p><button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')};
+
 // ---------- La historia ----------
 // Cada suceso es una escena: dibujo, frase y, después, lo que cambia
 const chips=(a,b)=>{const o=[];const c=(t,x,y,bien)=>x!==y&&o.push(`<span class="${bien?'g':'m'}">${t} <s>${num(x)} →</s> ${num(y)}</span>`);c('Dinero',a.c,b.c,b.c>a.c);c('Gastos',a.g,b.g,b.g<a.g);c('Ingresos',a.i,b.i,b.i>a.i);c('Hartazgo',a.H,b.H,b.H>a.H);return o.length?`<div class="chs">${o.join('')}</div>`:''};
 let salta=null;
-async function escena(me,e,ms=2700){if(prisa())return;const d=e.a&&e.b?chips(e.a,e.b):'';
- ov(`<div class="esc ${e.mal?'mal':e.bien?'bien':''}"><div class="di">${e.sobre||art(e.id)}${e.sello?`<span class="se ${e.bien?'si':'no'}">${e.sello}</span>`:''}</div><div class="tx">${e.h?`<h2>${e.h}</h2>`:''}<p>${e.p}</p>${d}</div><small>${e.fija?'':'Toca para seguir'}</small>${e.fija?`<button class="p" id="x">${e.fija}</button>`:''}</div>`);
+async function escena(me,e){if(prisa())return;const d=e.a&&e.b?chips(e.a,e.b):'';
+ ov(`<div class="esc ${e.mal?'mal':e.bien?'bien':''}"><div class="di">${e.sobre||art(e.id)}${e.sello?`<span class="se ${e.bien?'si':'no'}">${e.sello}</span>`:''}</div><div class="tx">${e.h?`<h2>${e.h}</h2>`:''}<p>${e.p}</p>${d}</div>${e.fija?'':'<small>Toca para seguir</small>'}${e.fija?`<button class="p" id="x">${e.fija}</button>`:''}</div>`);
  if(e.son)e.son.forEach(([f,t,w],i)=>beep(f,.22,w||'triangle',i*.13));else e.mal?(beep(220,.2,'sawtooth'),beep(165,.35,'sawtooth',.16)):e.bien?(beep(660,.12),beep(880,.2,'triangle',.1)):beep(420,.06);
  if(e.mal)try{navigator.vibrate?.(60)}catch{}
- await new Promise(r=>{salta=r;if(e.fija)$('x').onclick=r;else{$('ov').onclick=r;setTimeout(r,ms+(d?700:0))}});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
+ await new Promise(r=>{salta=r;if(e.fija)$('x').onclick=r;else setTimeout(()=>{if(salta===r)$('ov').onclick=r},350)});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
 const ELLA=x=>x[Math.random()*x.length|0];
 function cuenta(e){const t=T(),b=B(),j=J[e.id],o=(id,h,p,x={})=>({id,h,p,...x}),con={a:e.a,b:e.b},i=e.i&&C[e.i].n;
  const COMPRA=e.i&&C[e.i].f==='A'?`${t} decide gastar menos: ${i.toLowerCase()}.`:`${t} queda a la salida del trabajo para cerrar un negocio: ${i}.`;
@@ -333,9 +335,9 @@ async function bucle(){const me=++tok;libre=0;for(;;){guarda();pinta();let d,e;
  else{e=cierra(G);G.f='mes';if(G.fin){borra();if(e.t==='vuelve'&&await narra(me,[e]))return;return final(e)}if(e&&await narra(me,[e]))return}}}
 const FR=['Me voy. No me busquéis, tengo el móvil en la piscina.','Le dejo la grapadora. Ya no grapo.','Reunión a las nueve, dice. Yo a las nueve duermo.','Gracias por el reloj. Ahora tengo tiempo.','Me despido. Y esta vez en los dos sentidos.'];
 async function final(e){const w=G.fin.w,me=++tok;if(net){hecho.add(net.g.id);put('aj-hecho',[...hecho].slice(-20))}libre=0;const t=T(),b=B();
- if(w===0){if(await escena(me,{id:'dimite',h:`¿Aguanta ${t}?`,p:'Último día del mes. Hacen cuentas delante de todos.'},1900))return;
-  if(await escena(me,{id:'dimite',h:'Dimisión aceptada',p:`${e.s?`A ${t} le sobran ${e.s} al mes.`:`${t} llega justo, pero llega.`} ${b} se queda sin palabras.`,sello:'ACEPTADA',bien:1,son:[[523],[659],[784],[1046]]},2400))return;pinta();await wait(1500);if(me!==tok)return}
- else if(await escena(me,{id:'reloj',h:'Se acabó el año',p:`${t} sigue en su mesa. ${b} le regala un reloj, para que no llegue tarde.`,mal:1},3200))return;
+ if(w===0){if(await escena(me,{id:'dimite',h:`¿Aguanta ${t}?`,p:'Último día del mes. Hacen cuentas delante de todos.'}))return;
+  if(await escena(me,{id:'dimite',h:'Dimisión aceptada',p:`${e.s?`A ${t} le sobran ${e.s} al mes.`:`${t} llega justo, pero llega.`} ${b} se queda sin palabras.`,sello:'ACEPTADA',bien:1,son:[[523],[659],[784],[1046]]}))return;pinta();await wait(1500);if(me!==tok)return}
+ else if(await escena(me,{id:'reloj',h:'Se acabó el año',p:`${t} sigue en su mesa. ${b} le regala un reloj, para que no llegue tarde.`,mal:1}))return;
  const yo=solo()?+hum(1):-1,gano=yo===w;if(solo()&&!tut&&!net){const s=get('aj-stat4',{w:0,l:0});gano?s.w++:s.l++;put('aj-stat4',s)}
  if(net){const k=G.p.find((_,j)=>!hum(j));put('aj-ult',{u:k.uid,rol:yo})}
  (gano||yo<0?[523,659,784,1046,1318]:[392,330,262]).forEach((f,i)=>beep(f,.35,'triangle',i*.15));
@@ -407,8 +409,8 @@ $('quit').onclick=()=>{const r=net?G.p.filter((p,j)=>!hum(j)).map(p=>p.nom).join
 
 // ---------- Tutorial ----------
 const vis=q=>[...document.querySelectorAll(q)].find(e=>e.getClientRects().length);
-function tutG(){const g=nuevo();g.m=['vending','tupper','turis','index','kebab'];for(const t in g.dm)g.dm[t]=g.dm[t].filter(i=>!g.m.includes(i));g.guion=[{m:['tarde','reunion','fruta'],j:'tarde'},{m:['extra','tarde','hacienda'],j:'extra'}];return g}
-async function tutorial(){const id=++tid,TOT=10;tut=1;let n=0;const co=$('co'),fin=()=>{if(id!==tid)throw'fin'};
+function tutG(){const g=nuevo();g.m=['vending','tupper','turis','index','kebab'];for(const t in g.dm)g.dm[t]=g.dm[t].filter(i=>!g.m.includes(i));g.guion=[{m:['tarde','reunion','fruta'],j:'reunion'},{m:['extra','tarde','idea'],j:'idea'},{m:['tarde','cena','alq'],j:'alq'}];return g}
+async function tutorial(){const id=++tid,TOT=11;tut=1;let n=0;const co=$('co'),fin=()=>{if(id!==tid)throw'fin'};
  const hasta=async(f,lib)=>{co.innerHTML=lib?'':'<i class="x" style="inset:0"></i>';for(;;){fin();const v=f();if(v)return v;await wait(90)}};
  const tip=async(q,t,x,toca)=>{n++;let el=q?await hasta(()=>vis(q)):null,ok=0;if(el){el.scrollIntoView({block:'nearest'});await wait(150);fin()}
   co.innerHTML='<i></i><i></i><i></i><i></i>'+(toca?'':'<i class="x" style="inset:0"></i>')+(q?'<div class="ho"></div>':'')+`<div class="bu" role="dialog" aria-label="Tutorial"><h3>${t}</h3><p>${x}</p><div class="fo"><button class="s">Salir</button><span>${n} de ${TOT}</span>${toca?'<span style="width:50px"></span>':'<button class="ne p">Siguiente</button>'}</div></div>`;
@@ -424,13 +426,15 @@ async function tutorial(){const id=++tid,TOT=10;tut=1;let n=0;const co=$('co'),f
   await tip('#zona','Tu jefe trama algo','Cada mes prepara en secreto <b>una de estas tres jugadas</b>. La etiqueta dice qué castiga. Piensa qué esperaría él de ti.');
   await tip('#work','Trabaja','Haces <b>una sola cosa</b> al mes. Trabajar te da 24, si no lo estropea tu jefe. <b>Tócalo.</b>',1);
   await mio(2);
-  await tip('#har','El hartazgo','La nómina se ha retrasado y estás más harto. Con 3 o más puedes <b>plantarte</b>: cobras y anulas su jugada del mes.');
-  await tip('#zona','Fíjate bien','Dos de las tres castigan trabajar. Parece buen mes para invertir.');
-  await tip('#mk [data-s="3"]','Invierte','Este fondo cuesta 10 y te acerca dos baldosas. <b>Tócalo.</b>',1);
-  await tip('#buy','Cómpralo','Antes de comprar ves cómo te quedas.',1);
+  await tip('#hist','Le has engañado','Tu jefe había preparado una reunión para que no invirtieras, pero has trabajado. En esto consiste el juego: <b>adivinar qué hará el otro</b>.');
+  await tip('#mk [data-s="3"]','Ahora, invierte','Este mes, dos de sus tres jugadas castigan trabajar. Este fondo cuesta 10 y te acerca dos baldosas. <b>Tócalo.</b>',1);
+  await tip('#buy','Arriésgate','Antes de comprar ves cómo te quedas. <b>Cómpralo.</b>',1);
   await mio(3);
-  await tip('#zona','Le has engañado','Había preparado horas extra, pero no has trabajado. En esto consiste el juego: <b>adivinar qué hará el otro</b>. También puedes jugar de jefe.');
-  await tip(null,'El último mes','Cuando llegues a la puerta podrás <b>dimitir</b>. Tendrás que aguantar un mes más, con tu jefe a por ti. Guarda algo de hartazgo para ese momento.<br><br>Ahora, sigue tú.');co.innerHTML='';
+  await tip('#har','Estás harto','Esta vez te ha pillado: te ha copiado la idea. Cada faena suya sube tu <b>hartazgo</b>. Has llegado a 3, así que puedes hacer algo nuevo.');
+  await tip('#plan','Plántate','Este mes ni trabajas ni inviertes: le dices que ya basta. <b>Tócalo</b> y mira qué pasa.',1);
+  await mio(4);
+  await tip('#har','Para eso sirve','Has cobrado 12 (4 por cada punto), y la jugada de tu jefe no ha servido. Ahora vuelves a 0. Si lo olvidas, toca aquí.');
+  await tip(null,'El último mes','Cuando llegues a la puerta podrás <b>dimitir</b>. Tendrás que aguantar un mes más, con tu jefe a por ti. Si llegas con 3 de hartazgo, podrás plantarte y pararle.<br><br>Ahora, sigue tú.');co.innerHTML='';
  }catch(e){if(e!=='fin')throw e}}
 const ha=location.hash.slice(1);home();
 const abre=h=>{if(!/^[\w-]{16}$/.test(h))return;const a=get(ON,0);a&&a.c===h?sigue():entra(h,1)};
