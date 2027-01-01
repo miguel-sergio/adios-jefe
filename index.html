@@ -319,8 +319,8 @@ function home(){tok++;sal();cuelga();$('contO').hidden=!get(ON,0);if(get(ON,0))$
 // ---------- A distancia ----------
 // Los dos móviles juegan la misma partida con la misma semilla y solo comparten la lista de decisiones (L), siempre entera: si se pierde un envío, el siguiente lo arregla.
 let sala=null,uid=get('aj-uid',''),bus=null,cod='';const hecho=new Set(get('aj-hecho',[]));
-// Sala: dos brokers MQTT públicos a la vez, por si uno falla. Cada móvil publica su estado entero y retenido, cifrado con una clave que solo va en el enlace (lo que sigue a # no sale del navegador).
-const BR=window.BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+// Sala: tres brokers MQTT públicos a la vez, por si uno falla o la red bloquea su puerto (el primero va por el 443). Cada móvil publica su estado entero y retenido, cifrado con una clave que solo va en el enlace (lo que sigue a # no sale del navegador).
+const BR=window.BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const lib=()=>window.mqtt?Promise.resolve():new Promise((ok,mal)=>{const s=document.createElement('script');s.src='mqtt.min.js';s.onload=ok;s.onerror=()=>{s.remove();mal()};document.head.append(s)});
 async function canal(c){await lib();const E=new TextEncoder,H=x=>crypto.subtle.digest('SHA-256',E.encode(x)),key=await crypto.subtle.importKey('raw',await H('clave '+c),'AES-GCM',false,['encrypt','decrypt']),T='adiosjefe/'+b64(await H('sala '+c)).slice(0,22)+'/';
  let mio={},q=0,cola=Promise.resolve(),fn=null,oculto=0;const ot=new Map();
