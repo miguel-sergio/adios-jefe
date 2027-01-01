@@ -24,7 +24,7 @@ button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5}b
 <section id="home" class="scr on">
 <div class="hero"><img src="img/portada.jpg" alt="Un hombre descansa en una hamaca con el sombrero sobre la cara"></div>
 <h1>Adiós, jefe</h1><p>Invierte con cabeza y deja el trabajo antes que los demás.</p>
-<div class="bt"><button id="contO" class="o" hidden></button><button id="cont" class="o" hidden>Continuar partida</button><button id="tuto" class="p">Tutorial: aprende jugando</button><button id="g2">1 contra 1</button><button id="g3">1 contra 1 contra 1</button><button id="gon">Cada uno en su móvil</button></div><p id="stat"></p>
+<div class="bt"><button id="tuto" class="p">Tutorial: aprende jugando</button><button id="g2">1 contra 1</button><button id="g3">1 contra 1 contra 1</button><button id="gon">Cada uno en su móvil</button></div><p id="stat"></p>
 </section>
 
 <style>
@@ -59,7 +59,7 @@ button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5}b
 #co i{position:fixed;z-index:20;background:#06191599}#co i.x{background:none}#co .ho{position:fixed;z-index:21;border:3px solid var(--go);border-radius:14px;pointer-events:none}
 #co .bu{position:fixed;z-index:22;left:12px;right:12px;max-width:460px;margin:auto;background:#fff;color:var(--k);border-radius:14px;padding:15px 17px;font-size:17px;box-shadow:0 10px 34px #000a}#co h3{font-size:20px;margin-bottom:5px}#co .fo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;color:var(--mu)}#co .fo button{min-height:44px;padding:8px 18px}#co .s{background:none;padding:8px 0!important;text-decoration:underline;color:var(--mu)}
 .me .q b.m,.m{color:var(--re)}.me .q b.g,.g{color:var(--gr)}#news.mal{background:#7d2a20}.av{color:var(--re);font-weight:600}
-.me.dim,.ri.dim{box-shadow:0 0 0 3px var(--re)}.ri.dim{background:#7d2a20}.ri.dim .tr i.f{background:#9be3bf}.cd,.ga{scroll-margin-bottom:90px}#gan:empty{display:none}
+.me.dim,.ri.dim{box-shadow:0 0 0 3px var(--re)}.ri.dim{background:#7d2a20}.ri.dim .tr i.f{background:#9be3bf}.cd,.ga{scroll-margin-bottom:90px}#sal{z-index:40}#sal[hidden]{display:none}#gan:empty{display:none}
 .ga{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;width:100%;text-align:left;padding:6px;font-weight:500;font-size:15px;line-height:1.25;background:var(--go)}.ga .art{border-radius:6px}.ga.no{background:#d5d6c9}
 #act[data-n="1"]{grid-template-columns:1fr}#act[data-n="3"] #work{order:3;grid-column:1/-1}.des{background:#8a4377;color:#fff}.lat{animation:la 1.1s infinite}@keyframes la{50%{box-shadow:0 0 0 6px #e9b94955}}
 .ops{display:grid;gap:10px}.ops button{display:grid;gap:5px;text-align:left;background:#e8e1cf;font-weight:500;font-size:15px;padding:12px 14px}.ops button>b{font-size:19px}.im{display:flex;flex-wrap:wrap;gap:4px 14px;border-top:1px solid #cfc7b2;padding-top:6px}
@@ -68,10 +68,10 @@ button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5}b
 .big{text-align:center}.big .let{text-align:left}.big .ad{text-align:left}.mon{width:120px;height:120px;margin:12px auto;position:relative;transform-style:preserve-3d;animation:mo 1.7s cubic-bezier(.2,.6,.3,1) both}.mon i{position:absolute;inset:0;border-radius:50%;background:var(--go);border:6px solid #b98a22;display:grid;place-items:center;font:800 42px Archivo,Arial,sans-serif;backface-visibility:hidden}.mon i+i{transform:rotateY(180deg);background:#b9beb6;border-color:#7e867d}@keyframes mo{from{transform:rotateY(0)}to{transform:rotateY(var(--g))}}@media (prefers-reduced-motion:reduce){.mon{transform:rotateY(var(--g))}}
 </style>
 <section id="game" class="scr">
-<div class="top"><span id="rd"></span><span><button class="ico" id="snd" aria-label="Sonido"></button><button class="ico" id="quit" aria-label="Salir al menú"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#faf6ec" stroke-width="2.500" stroke-linecap="round"/></svg></button></span></div>
+<div class="top"><span id="rd"></span><span><button class="ico" id="snd" aria-label="Sonido"></button><button class="ico" id="quit" aria-label="Abandonar la partida"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#faf6ec" stroke-width="2.500" stroke-linecap="round"/></svg></button></span></div>
 <button id="news"></button><div id="pls"></div><div id="msg" aria-live="polite"></div><div id="gan"></div><div id="mk"></div><div id="act"></div>
 </section>
-<div id="ov" class="ov"></div><div id="co"></div>
+<div id="ov" class="ov"></div><div id="sal" class="ov on" hidden></div><div id="co"></div>
 <script id="eng">
 // Motor. Cada mes cobras tus inversiones y pagas tus gastos; luego haces una sola cosa.
 // Azar: normal, o con semilla para que dos móviles vean exactamente lo mismo
@@ -259,7 +259,7 @@ function ficha(j){const p=G.p[j],y=yoj(j),pf=parada(G),li=(id,t)=>`<div class="l
  ov(`<div class="sh"><h2>${y?'Lo que tienes':'Lo que tiene '+p.nom}</h2>${pista(p)}<p>${y?'Gastas':'Gasta'} ${p.g} al mes y ${y?'tus':'sus'} inversiones pagan ${cobraDe(G,p)}.</p>${p.h.map(i=>li(i,C[i].f==='A'?`Gasto −${C[i].v}`:C[i].f===pf?'<span class="m">0</span>':`+${C[i].v}`)).join('')}${p.x.map(i=>li(i,`Gasto +${X[i].v}`)).join('')}${!p.h.length&&!p.x.length?'<p>Todavía nada.</p>':''}<button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')}
 function dimite(){const p=G.p[G.t],s=sig(G,p);beep(420,.05);ov(`<div class="sh"><h2>¿Presentas tu dimisión?</h2><p>Lo sabrán todos. Tienes que llegar a tu próximo mes sin que te falte dinero. Si te falta, vuelves a la oficina y has perdido el turno.</p><div class="ad"><div><span>El mes que viene ${s<0?'te faltarán':'te sobrarán'}</span><b class="${s<0?'m':'g'}">${Math.abs(s)}</b></div></div>${s<0?`<p class="av">El golpe que viene te va a tumbar. Volverías a la oficina.</p>`:`<p>Tus rivales te pueden subir los gastos con un capricho de 1 o de 2. ${s>=2?'Uno solo no te tumba.':'Vas justo.'}</p>`}<button class="p" id="buy">Dimitir</button><button class="o" id="x">Todavía no</button></div>`);$('x').onclick=()=>ov('');$('buy').onclick=()=>{ov('');hago({a:'dim'})}}
 function desespera(){const c=G.p[G.t].c,k=Math.min(c,CF.apu);beep(420,.05);ov(`<div class="sh">${art('cripto')}<h2>${k} a la cripto del cuñado</h2><p>Solo puede hacerlo quien va por detrás, y una vez por partida. Cara o cruz: te devuelven el triple o lo pierdes.</p><div class="ad"><div><span>Cara</span><b class="g">${c} → ${c+2*k}</b></div><div><span>Cruz</span><b class="m">${c} → ${c-k}</b></div></div><button class="p" id="buy">Me la juego</button><button class="o" id="x">Mejor no</button></div>`);$('x').onclick=()=>ov('');$('buy').onclick=()=>{ov('');hago({a:'todo'})}}
-const guarda=()=>{if(net){G.rs=rs;put(ON,{g:net.g,G,L,c:cod})}else put(SV,G)},borra=()=>put(net?ON:SV,null);
+const guarda=()=>{if(net){G.rs=rs;put(ON,{g:net.g,G,L,c:cod,at:Date.now()})}else{G.at=Date.now();put(SV,G)}},borra=()=>put(net?ON:SV,null);
 // Escena a pantalla completa. Con botón espera a que lo toquen; sin él dura ms
 async function escena(h,me,ms){if(prisa())return;ov(`<div class="sh big">${h}${ms?'':'<button class="p" id="x">Seguir</button>'}</div>`);if(ms)await wait(ms);else await new Promise(r=>$('x').onclick=r);if(me!==tok)return 1;ov('')}
 const hoja=(n,sello,c)=>`<div class="let"><p>Estimado jefe:</p><p>Me voy.</p><p class="fi">${n}</p>${sello?`<span class="se ${c}">${sello}</span>`:''}</div>`;
@@ -315,7 +315,7 @@ function final(){const me=++tok,w=G.fin.w,p=G.p[w],k=G.fin.k||[];libre=0;if(net)
 function empieza(ps,g){ov('');G=g||nuevo(ps.length);ps.forEach((q,i)=>Object.assign(G.p[i],q));show('game');guarda();turno()}
 
 // ---------- Menú ----------
-function home(){tok++;sal();cuelga();$('contO').hidden=!get(ON,0);if(get(ON,0))$('contO').textContent='Seguir con '+rivales(get(ON,0));tid++;tut=0;$('co').innerHTML='';ov('');show('home');$('cont').hidden=!get(SV,0);const s=get('aj-stat',0);$('stat').textContent=s?`Contra la máquina: ${s.w} ganadas, ${s.l} perdidas`:''}
+function home(){tok++;sal();cuelga();tid++;tut=0;$('co').innerHTML='';ov('');show('home');const s=get('aj-stat',0);$('stat').textContent=s?`Contra la máquina: ${s.w} ganadas, ${s.l} perdidas`:''}
 // ---------- A distancia ----------
 // Los dos móviles juegan la misma partida con la misma semilla y solo comparten la lista de decisiones (L), siempre entera: si se pierde un envío, el siguiente lo arregla.
 let sala=null,uid=get('aj-uid',''),bus=null,cod='';const hecho=new Set(get('aj-hecho',[]));
@@ -338,12 +338,15 @@ const di=o=>sala?.presence(o).catch(()=>{});
 const anota=d=>{if(!net)return;if(L.length<=G.k){L.push(structuredClone(d));di({l:L});put(ON,{...get(ON,{g:net.g,G,c:cod}),L})}G.k++};
 // La decisión que ya se conoce, o la del otro móvil cuando llegue. Nada, si la tiene que tomar quien tiene este móvil (o la máquina)
 async function sabe(me,j,ok,t){if(!net)return;let n=0;if(L.length<=G.k){if(hum(j))return;pinta();msg(t)}
- while(L.length<=G.k){await new Promise(r=>setTimeout(r,200));if(me!==tok)return;n=esta(G.p[j].uid)?0:n+1;if(n===20)msg(`${nm(j)} se ha desconectado. La partida le espera`);if(n===0&&$('msg').textContent.includes('desconectado'))msg(t)}
+ while(L.length<=G.k){await new Promise(r=>setTimeout(r,200));if(me!==tok)return;n=esta(G.p[j].uid)?0:n+1;if(n===20)msg(`${nm(j)} se ha desconectado. Si no vuelve, sal con la X`);if(n===0&&$('msg').textContent.includes('desconectado'))msg(t)}
  const d=L[G.k];let v=0;try{v=ok(d)}catch{}if(v)return d;borra();ov('<div class="sh"><h2>Los móviles no coinciden</h2><p>Esta partida no puede seguir. Empezad otra.</p><button class="p" id="x">Volver</button></div>');tok++;$('x').onclick=home}
 const gente=()=>(sala?.peers()||[]).filter(p=>p.presence.u===p.id),esta=u=>gente().some(p=>p.id===u&&p.vivo),lista=()=>gente().filter(p=>p.vivo&&p.presence.e==='espera').slice(0,2);
 const nomb=n=>esc(String(n||'').slice(0,10))||'Jugador';
 const valeG=g=>g&&typeof g.id==='string'&&Number.isInteger(g.sd)&&Array.isArray(g.pl)&&g.pl.length>1&&g.pl.length<4&&g.pl.every(x=>Array.isArray(x)&&typeof x[0]==='string')&&g.pl.some(x=>x[0]===uid);
-function oye(){for(const p of gente()){const {g,l}=p.presence;if(!valeG(g)||!Array.isArray(l))continue;
+// Alguien ha abandonado: la partida se acaba para todos y se borra
+function plantado(n){const q=G.n>2;hecho.add(net.g.id);put('aj-hecho',[...hecho].slice(-20));borra();tok++;libre=0;$('sal').hidden=true;msg('');ov(`<div class="sh big"><h2>${n} ha abandonado</h2><p>${q?'La partida termina aquí.':'Has ganado la partida.'}</p><button class="p" id="x">Menú</button></div>`);$('x').onclick=home;beep(523,.2,'triangle');beep(784,.3,'triangle',.18)}
+function abandona(){if(net){hecho.add(net.g.id);put('aj-hecho',[...hecho].slice(-20));di({a:net.g.id})}borra();home()}
+function oye(){for(const p of gente()){const {g,l,a:ab}=p.presence;if(net&&!hecho.has(net.g.id)&&ab===net.g.id){const x=G.p.find(y=>y.uid===p.id);if(x)return plantado(x.nom)}if(!valeG(g)||!Array.isArray(l))continue;
   if(net?.g.id===g.id){if(l.length>L.length)L=structuredClone(l)}
   else if(!hecho.has(g.id)&&(p.presence.e==='juega'||get(ON,0)?.g?.id===g.id)&&(bus||net&&!L.length&&g.id<net.g.id)){if(g.v!==V){if(bus){bus=null;espera('Uno de los dos tiene una versión antigua del juego. Cerrad la página, volved a tocar el enlace y empezad otra vez.')}return}const a=get(ON,0);arranca(g,l,a&&a.g.id===g.id?a:0);return}}
  if(bus)espera()}
@@ -352,27 +355,26 @@ function arranca(g,l,a){bus=null;tut=0;net={g:structuredClone(g)};L=structuredCl
  di({u:uid,n:get('aj-yo','')||'',e:'juega',g:net.g,l:L});ov('');show('game');guarda();turno(G.cob)}
 function sal(){bus=null;if(!net&&!sala)return;net=null;rs=null;L=[];di({e:'fuera'})}
 function cuelga(){sala?.fin();sala=null;cod='';if(location.hash)history.replaceState(null,'',location.pathname)}
-const rivales=a=>a.g.pl.filter(x=>x[0]!==uid).map(x=>{const t=document.createElement('i');t.innerHTML=nomb(x[1]);return t.textContent}).join(' y ');
-let invi=0,t0=0;const V=2;
+let invi=0,t0=0;const V=3;
 function espera(t){const o=lista(),url=location.origin+location.pathname+'#'+cod;
  const h=t?`<p>${t}</p>`:!sala?.on()?Date.now()-t0>12000?'<p>No se puede conectar. Prueba con otra red (wifi o datos). Lo sigo intentando.</p>':'<p class="esp">Conectando...</p>':`${invi||o.length?'':'<button class="p" id="lwa">Enviar invitación</button><p>Mándale el enlace por WhatsApp. Solo tiene que tocarlo.</p>'}<div class="sl">${[get('aj-yo',''),...o.map(p=>p.presence.n)].map((n,i)=>`<div class="seat"><b>${nomb(n)}${i?'':' (tú)'}</b></div>`).join('')}</div>${o.length?`<button class="p" id="lgo">Empezar ${o.length>1?'los 3':'con '+nomb(o[0].presence.n)}</button>${o.length<2&&!invi?'<button class="o" id="lwa">Invitar a alguien más</button>':''}`:`<p class="esp">${invi?'Esperando a quien te ha invitado...':'Esperando a que entre...'}</p>`}`;
  if($('lx').dataset.h===h)return;$('lx').innerHTML=h;$('lx').dataset.h=h;
  if($('lwa'))$('lwa').onclick=async()=>{const b=$('lwa'),x='¿Jugamos a Adiós, jefe? Toca el enlace:';if(navigator.share)try{await navigator.share({text:x,url});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);b.textContent='Enlace copiado. Pégalo en WhatsApp'}catch{b.insertAdjacentHTML('afterend','<input id="lur" readonly>');$('lur').value=url;$('lur').select()}};
  if($('lgo'))$('lgo').onclick=()=>{const q=lista();if(!q.length)return espera();const pl=shuf([[uid,get('aj-yo','')],...q.map(p=>[p.id,String(p.presence.n||'').slice(0,10)])]);arranca({id:Date.now().toString(36)+uid.slice(0,4),sd:Math.random()*2**31|0,v:V,pl},[],0)}}
-async function entra(c,inv){tok++;sal();if(sala&&sala.cod!==c)cuelga();cod=c;invi=inv;history.replaceState(null,'','#'+c);rs=null;ov('');show('lobby');$('ln').value=get('aj-yo','')||'';$('lh').textContent=inv?'Te han invitado a jugar':'Cada uno en su móvil';bus=1;t0=Date.now();
+async function entra(c,inv){const gu=get(ON,0);if(gu&&gu.c!==c)put(ON,null);tok++;sal();if(sala&&sala.cod!==c)cuelga();cod=c;invi=inv;history.replaceState(null,'','#'+c);rs=null;ov('');show('lobby');$('ln').value=get('aj-yo','')||'';$('lh').textContent=inv?'Te han invitado a jugar':'Cada uno en su móvil';bus=1;t0=Date.now();
  if(!sala){espera('Conectando...');let s;try{s=await canal(c)}catch{if(cod===c)espera('No se puede conectar. Comprueba que tienes internet y vuelve a intentarlo.');return}if(cod!==c||sala)return s.fin();sala=s;s.onPeers(oye);}
- di({u:uid,n:get('aj-yo','')||'',e:'espera',g:null,l:null});oye()}
+ di({u:uid,n:get('aj-yo','')||'',e:'espera',g:null,l:null,a:null});oye()}
 const lejos=()=>entra(cod||b64(crypto.getRandomValues(new Uint8Array(12))),cod?invi:0);
 async function sigue(){const a=get(ON,0);if(!a)return home();await entra(a.c,0);if(net||!sala)return;const b=get(ON,0);if(b)arranca(b.g,[],b),oye()}
-$('ln').oninput=()=>{put('aj-yo',$('ln').value.trim());if(sala&&bus){di({n:$('ln').value.trim()});espera()}};$('lb').onclick=home;$('gon').onclick=()=>lejos();$('contO').onclick=sigue;
+$('ln').oninput=()=>{put('aj-yo',$('ln').value.trim());if(sala&&bus){di({n:$('ln').value.trim()});espera()}};$('lb').onclick=()=>{put(ON,null);home()};$('gon').onclick=()=>lejos();
 const NOM=['Carmen','Paco','Lola','Toni','Nati','Iker'];
 function prep(n){N=n;show('set');$('nom').value=get('aj-yo','')||'';ps()}
 function ps(){$('seats').innerHTML=[1,2].slice(0,N-1).map(i=>`<div class="seat"><b>Rival${N>2?' '+i:''}</b><button class="${tipo[i]==='m'?'p':''}" data-i="${i}" data-t="m">Máquina</button><button class="${tipo[i]==='h'?'p':''}" data-i="${i}" data-t="h">Persona</button></div>`).join('');$('seats').querySelectorAll('button').forEach(b=>b.onclick=()=>{tipo[b.dataset.i]=b.dataset.t;ps()})}
 $('go').onclick=()=>{const t=$('nom').value.trim();put('aj-yo',t);const y=esc(t)||'Jugador 1',o=shuf(NOM.filter(a=>a!==y));empieza(shuf([{nom:y,tipo:'h'},...[1,2].slice(0,N-1).map(i=>({nom:tipo[i]==='h'?'Jugador '+(i+1):o.pop(),tipo:tipo[i]}))]))};
 $('sb').onclick=home;$('g2').onclick=()=>prep(2);$('g3').onclick=()=>prep(3);$('tuto').onclick=()=>tutorial();
-$('cont').onclick=()=>{rs=null;G=get(SV,0);if(!G)return home();show('game');ov('');turno(G.cob)};
+const vuelve=()=>{rs=null;G=get(SV,0);if(!G)return home();show('game');ov('');turno(G.cob)};
 $('news').onclick=()=>{const g=G.act||G.no;if(!g)return;ov(`<div class="sh"><span class="hoy">${G.act?'Ahora mismo':'En el mes '+G.no.r}</span><h2>${NW[g.id].n}</h2><p>${efecto(g.id,!!G.act)}.</p><div class="ad">${G.p.map((_,i)=>`<div><span>${tu(i)}, hoy</span>${impacto(g.id,i)}</div>`).join('')}</div><button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')};
-$('quit').onclick=()=>{const h=$('ov').classList.contains('on');if(h)return;ov('<div class="sh"><h2>¿Salir al menú?</h2><p>Puedes continuar la partida después.</p><button class="p" id="s1">Salir</button><button class="o" id="x">Seguir jugando</button></div>');$('s1').onclick=home;$('x').onclick=()=>ov('')};
+$('quit').onclick=()=>{const r=net?G.p.filter((p,j)=>!hum(j)).map(p=>p.nom).join(' y '):'';$('sal').innerHTML=`<div class="sh"><h2>${tut?'¿Salir del tutorial?':'¿Abandonar la partida?'}</h2>${tut?'':`<p>${net?(G.n>2?`Termina también para ${r}.`:`Ganará ${r}.`)+' ':''}No podrás volver a ella.</p>`}<button class="p" id="s1">${tut?'Sí, salir':'Sí, abandonar'}</button><button class="o" id="s0">No, seguir jugando</button></div>`;$('sal').hidden=false;$('s1').onclick=()=>{$('sal').hidden=true;abandona()};$('s0').onclick=()=>$('sal').hidden=true};
 
 // ---------- Tutorial ----------
 const vis=q=>[...document.querySelectorAll(q)].find(e=>e.getClientRects().length);
@@ -407,6 +409,10 @@ async function tutorial(){const id=++tid,TOT=13;tut=1;let n=0;const co=$('co'),f
   await tip(null,'Dimitir no es tan fácil','Cuando tus inversiones paguen todo, aparecerá el botón <b>Dimitir</b>. Lo anuncias y tienes que aguantar hasta tu próximo mes, con todos yendo a por ti. Si fallas, vuelves a la oficina.<br><br>Ahora, tú: te quedan 2, así que empieza por trabajar.');co.innerHTML='';
  }catch(e){if(e!=='fin')throw e}}
 const ha=location.hash.slice(1);home();
-const abre=h=>{if(!/^[\w-]{16}$/.test(h))return;const a=get(ON,0);a&&a.c===h?sigue():entra(h,1)};abre(ha);addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cod)abre(h)});
+const abre=h=>{if(!/^[\w-]{16}$/.test(h))return;const a=get(ON,0);a&&a.c===h?sigue():entra(h,1)};
+// Si el móvil recarga la página a mitad de partida, se vuelve a ella sin pasar por el menú. Pasada media hora, se borra
+const viva=q=>{const a=get(q,0);if(a&&!(Date.now()-a.at<18e5)){put(q,null);return 0}return a};const vO=viva(ON),vS=viva(SV);
+if(/^[\w-]{16}$/.test(ha))abre(ha);else if(vO)sigue();else if(vS)vuelve();
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cod)abre(h)});
 }
 </script></body></html>
