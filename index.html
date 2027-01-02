@@ -24,7 +24,7 @@ button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5}b
 <section id="home" class="scr on">
 <div class="hero"><img src="img/portada.jpg" alt="Un hombre descansa en una hamaca con el sombrero sobre la cara"></div>
 <h1>Adiós, jefe</h1><p>Un trabajador quiere irse. Su jefe no piensa dejarle.</p>
-<div class="bt"><div class="dt"><button id="tuto" class="p">Tutorial del trabajador</button><button id="tutj" class="p">Tutorial del jefe</button></div><button id="g2">Contra la máquina</button><button id="g3">Dos en este móvil</button><button id="gon">Cada uno en su móvil</button></div><p id="stat"></p>
+<div class="bt"><div class="dt"><button id="tuto" class="p">Tutorial del trabajador</button><button id="tutj" class="p">Tutorial del jefe</button></div><button id="g2">Contra la máquina</button><button id="g3">Dos en este móvil</button><button id="gon">Crear partida<small>De 2 a 5, cada uno en su móvil</small></button></div><p id="stat"></p>
 </section>
 
 <style>
@@ -36,7 +36,7 @@ button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5}b
 <style>
 #lobby{padding:22px 18px 28px;gap:16px}#lobby h2{font-size:28px}#lobby label{display:grid;gap:6px;font-weight:600}#lx,.sl{display:grid;gap:12px}#lx p{line-height:1.35}#lur{width:100%;font-size:16px;padding:10px;border-radius:8px;border:0}#lx .seat{font-size:18px;min-height:52px}.esp{animation:la2 1.4s infinite}@keyframes la2{50%{opacity:.4}}
 </style>
-<section id="lobby" class="scr"><h2 id="lh">Cada uno en su móvil</h2><label for="ln">Tu nombre<input id="ln" maxlength="10" autocomplete="off"></label><div id="lx" aria-live="polite"></div><button id="lb" class="o">Volver</button></section>
+<section id="lobby" class="scr"><h2 id="lh">Nueva partida</h2><label for="ln">Tu nombre<input id="ln" maxlength="10" autocomplete="off"></label><div id="lx" aria-live="polite"></div><button id="lb" class="o">Volver</button></section>
 
 <style>
 #game{min-height:100%;padding:2px 12px 10px;gap:7px}#mk .art{aspect-ratio:100/48}#act{margin-top:auto;position:sticky;bottom:0;z-index:2;background:var(--bg);padding:7px 12px 10px;margin-inline:-12px;margin-bottom:-10px}
@@ -82,10 +82,17 @@ button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5}b
 #tie{grid-column:1/-1;display:grid;gap:9px}#tie h3{font-size:16px;margin-top:4px}.mjs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mj{display:grid;grid-template-columns:58px minmax(0,1fr);gap:9px;align-items:center;text-align:left;padding:5px;font-weight:500;font-size:15px;line-height:1.2;background:var(--pa)}.mj .art{border-radius:6px;aspect-ratio:1;height:58px}.mj b{display:block;font-size:15px}.mj.no{background:#d5d6c9}.mj.no .art{opacity:.5}.mj.ya{background:#7fb59b}.dob .art{aspect-ratio:100/64}#tie .o{color:var(--pa)}
 .cj.sel{outline:4px solid var(--go);outline-offset:-1px}.noo{opacity:.45}.chi{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;background:var(--pa);color:var(--k);border-radius:12px;padding:8px;margin-bottom:10px;font-size:18px;line-height:1.25}.chi .art{border-radius:8px}.chi small{display:block;color:var(--mu);font-size:14px;margin-top:4px}.tu{margin-bottom:8px}
 .evs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}.evs button{display:grid;gap:6px;padding:0 0 11px;overflow:hidden;align-content:start;text-align:left;background:#e8e1cf;font-weight:500;font-size:15px;line-height:1.25;animation:gi .6s .35s both}.evs button+button{animation-delay:.6s}.evs b{font-size:17px;line-height:1.15;padding:0 9px}.evs span{padding:0 9px}@keyframes gi{from{opacity:0;transform:rotateY(90deg)}}.ple .di .art{aspect-ratio:100/62}.chs .n{background:#e3e0d6;color:var(--k)}.mo{display:inline-block;width:.86em;height:.86em;vertical-align:-.09em;margin-left:.16em}.chs .mo{margin:0 .3em 0 0}#din{cursor:pointer}.ef{background:#e8e1cf;border-radius:9px;padding:9px 12px;font-size:17px;line-height:1.3}.ef b{display:block;font-size:14px;color:var(--mu);font-weight:600}.ef span{font-weight:700}.ov:has(.fin){background:#0f3029}#game #msg{min-height:24px}
+#gon small{display:block;font-size:14px;font-weight:500;margin-top:2px}.seat small{display:block;font-weight:500;font-size:14px;color:#cfdcd6}#lx .seat{color:var(--pa)}#lx .o{color:var(--pa)}[hidden]{display:none!important}
+#tmp{position:relative;height:5px;border-radius:3px;background:#ffffff1c;margin-bottom:2px}#tmp:empty{display:none}#tmp i{display:block;height:100%;border-radius:3px;background:#8fb5a6;transition:width .3s linear}#tmp i.u{background:#ff7d63}#tmp b{position:fixed;right:96px;top:10px;font-size:20px;color:#ff9b85;z-index:6;font-variant-numeric:tabular-nums}
+#car:empty{display:none}.car{background:#e4dcc8;color:var(--k);border-radius:12px;padding:4px 0 4px 8px;position:relative;overflow:hidden}.car::after{content:"";position:absolute;right:0;top:0;bottom:0;width:64px;background:#123d31;border-left:5px solid #1f7a55}.cl{display:grid;grid-template-columns:78px minmax(0,1fr) 64px;align-items:center;gap:6px;height:33px;position:relative;z-index:1}.cl+.cl{border-top:1px solid #cfc5ac}.cn{font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn em{font-style:normal;color:var(--gr);font-weight:800;margin-left:3px}.yo .cn{font-weight:800}.yo .cn::before{content:"▸";color:#b0770f;margin-right:2px}.cl>b{color:var(--pa);text-align:center;font-size:16px;font-weight:800}.cl .mo path{fill:#7fcfa6}.cn .mo path{fill:none}.dd>b{color:var(--go);font-size:14px}
+.ct{position:relative;height:28px;margin-right:12px;background:linear-gradient(#a58a63,#a58a63) 0 100%/100% 5px no-repeat}.ct::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:repeating-linear-gradient(90deg,#e4dcc8 0 2px,#0000 2px calc(100%/var(--n)))}.ct>span{position:absolute;bottom:3px;width:20px;margin-left:-8px;transition:left 1s cubic-bezier(.4,0,.2,1);z-index:1}.ct svg{width:20px}
+.cj2 .cl{height:43px;grid-template-columns:104px minmax(0,1fr) 64px}.cn small{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#5b4a1e;margin-top:2px}.cn small .mo{margin-left:-5px}.cn u{display:flex;gap:2px;text-decoration:none}.cn u i{width:11px;height:8px;border-radius:2px;background:#c9bea3}.cn u i.f{background:#d5502f}
+.mul #meta small{display:none}.mul #meta{font-size:17px}.mul:not(.mjf) #pres,.mjf #meta,.mjf #har,.mjf #din{display:none}.mul .cj .b>span:not(.et){display:none}.mul .cj{cursor:pointer}.mul .cj .b{align-content:space-between;flex:1}.mul .cj .art{aspect-ratio:100/58}.hb2{grid-column:1/-1;color:var(--pa)!important}.mul #hist{justify-content:center;text-align:center}.rc>div{min-height:72px}.rc>div>p{padding:7px 0}.ry p b{display:inline}.nw{white-space:nowrap}.mul #hist p{color:var(--go)}
+.rev{gap:9px!important}.rc{display:grid}.rc>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:11px;align-items:center;background:#2b3340;color:var(--pa);padding-right:12px}.rc>div+div{border-top:2px solid var(--pa)}.rc p{font-size:15px!important;line-height:1.25!important}.rc p b{display:block;font-size:19px;line-height:1.1;margin-bottom:3px}.rr{display:grid;gap:5px;padding:0 12px}.rf{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;align-items:center;background:#efe8d8;border-radius:9px;padding:5px 9px;min-height:42px;text-align:left;color:var(--k)}.rf.yo{box-shadow:0 0 0 2.5px var(--go)}.rf svg{width:22px}.rf p{font-size:15px!important;line-height:1.2!important}.rf b{display:block;font-size:16px}.rf em{font-style:normal;font-weight:800;font-size:15px}.re2,.ry{padding:0 18px;font-size:16px!important}.ry{display:grid;gap:7px}.ry p{font-size:16px}.rev .chs{animation:none}.his .rr{padding:0}.ro{padding:0}
 </style>
 <section id="game" class="scr">
 <div class="top"><span id="rd"></span><span><button class="ico" id="snd" aria-label="Sonido"></button><button class="ico" id="quit" aria-label="Abandonar la partida"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#faf6ec" stroke-width="2.500" stroke-linecap="round"/></svg></button></span></div>
-<div id="ofi"></div><div id="meta"></div><div id="har"></div><div id="din"></div><div id="pres"></div><div id="hist"></div><div id="msg" aria-live="polite"></div><div id="zona"></div><div id="mk"></div><div id="act"></div>
+<div id="tmp" aria-hidden="true"></div><div id="ofi"></div><div id="car"></div><div id="meta"></div><div id="har"></div><div id="din"></div><div id="pres"></div><div id="hist"></div><div id="msg" aria-live="polite"></div><div id="zona"></div><div id="mk"></div><div id="act"></div>
 </section>
 <div id="ov" class="ov"></div><div id="sal" class="ov on" hidden></div><div id="co"></div>
 <script id="eng">
@@ -103,7 +110,8 @@ ad('tupper','A','S','Comer de tupper',3,1);ad('subs','A','S','Cancelar suscripci
 const J={extra:{n:'Horas extra sin pagar',si:'w',e:'Quien trabaja cobra la mitad',H:2},tarde:{n:'La nómina se retrasa',si:'w',e:'Quien trabaja no cobra hasta el mes que viene',H:1},
  reunion:{n:'Reunión a última hora',si:'b',e:'Comprar: pierde el turno. Chapuza: no cobra',H:1},idea:{n:'Te copia la idea',si:'b',e:'Comprar: paga y no avanza. Chapuza: no cobra',H:3},hacienda:{n:'Chivatazo a Hacienda',si:'b',e:'Comprar: cuesta 6¤ más. Chapuza: no cobra',H:2},
  alq:{n:'Habla con tu casero',e:'La puerta se aleja 1 paso',H:2},asc:{n:'Te ofrece un ascenso',e:'14¤ ahora, pero la puerta se aleja 1 paso. Se puede rechazar',H:0},cena:{n:'Cena de empresa',e:'Hay que pagar 5¤',H:1},
- cong:{n:'Este año no hay subida',e:'Trabajar da 5¤ menos durante 3 meses',H:2},rese:{n:'Mala reseña anónima',e:'La mejor inversión no cuenta hasta el mes que viene. Si ya ha dimitido, puede impedir que salga',H:2},fruta:{n:'Fruta gratis los jueves',e:'No hace daño. Baja 2 el hartazgo',H:-2}};
+ cong:{n:'Este año no hay subida',e:'Trabajar da 5¤ menos durante 3 meses',H:2},rese:{n:'Mala reseña anónima',e:'La mejor inversión no cuenta hasta el mes que viene. Si ya ha dimitido, puede impedir que salga',H:2},fruta:{n:'Fruta gratis los jueves',e:'No hace daño. Baja 2 el hartazgo',H:-2},
+ ench:{n:'El enchufado',e:'8¤ del que va primero pasan al que va último',H:2}};
 const MZ=['extra','extra','tarde','tarde','reunion','reunion','idea','hacienda','alq','asc','asc','cena','cena','cong','rese','fruta'];
 // Mejoras del jefe: se compran una vez y duran toda la partida
 const M={pelota:{n:'El pelota',p:7,e:'Cuando el trabajador ya ha decidido, te chiva qué va a hacer y puedes cambiar de jugada. A veces se equivoca'},camaras:{n:'Cámaras',p:4,e:'Si le pillas comprando o en una chapuza, pierde además 4¤'},pingpong:{n:'Mesa de ping-pong',p:5,e:'Necesita 4 de hartazgo para plantarse, en vez de 3'},contable:{n:'El contable',p:5,e:'Ganas 5¤ cada vez que trabaja, en vez de 3¤'}};
@@ -119,7 +127,7 @@ function roba(g){if(!g.mz.length){g.mz=shuf(g.ds);g.ds=[]}let i=g.mz.length-1;wh
 function reparte(g){g.ds.push(...g.mano);g.mano=[];while(g.mano.length<3)roba(g)}
 // Pasos dados hacia la puerta, y los que sobran (+) o faltan (−). Cada paso que falta cuesta 1 moneda al mes
 const renta=(g,mr=g.mr)=>g.ex+g.h.reduce((a,i)=>a+(i!==mr?C[i].v:0),0),saldo=g=>renta(g)-g.g,fijo=g=>renta(g,null)-g.g;
-const sueldo=g=>CF.sueldo+g.plu-(g.cong?5:0),mitad=id=>Math.ceil(C[id].c/2),hay=(g,m)=>g.mej.includes(m),gana=g=>hay(g,'contable')?CF.conta:CF.saca,tope3=g=>CF.plante+(hay(g,'pingpong')?1:0);
+const sueldo=g=>CF.sueldo+g.plu-(g.cong?5:0),mitad=id=>Math.ceil(C[id].c/2),hay=(g,m)=>g.mej.includes(m),gana=g=>hay(g,'contable')?CF.conta:CF.saca,tope3=g=>g.t3||CF.plante+(hay(g,'pingpong')?1:0);
 const foto=g=>({c:g.c,g:g.g,i:renta(g),H:g.H,b:g.b});
 const copia=g=>({...g,h:[...g.h],m:[...g.m],mej:[...g.mej],sj:[...g.sj],ds:[],mano:[...g.mano]});
 const mejor=g=>[...g.h].sort((a,b)=>C[b].v-C[a].v)[0]||null;
@@ -183,6 +191,65 @@ function iaGasta(g,r=0){const o=gastos(g);if(!o.length)return null;if(Math.rando
 const iaEv=g=>{const v=g.op.map(e=>{let s=0;const K=manos(g);for(const k of K){const h=copia(g);h.sj=k;evento(h,e);resuelve(h,1);s+=tras(h)}return s});return g.op[v[1]>v[0]?1:0]};
 function iaAsc(g){const h=copia(g),k=copia(g);h.asc=0;asciende(k,1);cierra(h,1);cierra(k,1);return gana0(k)>gana0(h)}
 function iaV(g){let b,m=-1;for(const i of new Set(g.h)){const h=copia(g);vende(h,i);const v=gana0(h)+(h.c>=0?.1:0);if(v>m){m=v;b=i}}return b}
+// ---- Varios trabajadores contra un jefe. Cada trabajador es una partida g como la de dos; lo del jefe es común y se copia al entrar y al salir
+// Todo sale de la semilla y de la lista de decisiones, en orden: con lo mismo, todos los móviles llegan a lo mismo
+const CF1={...CF},M1={p:M.pelota.e,c:M.contable.e},MU={2:{saca:4,conta:6,caja:14},3:{saca:4,conta:6},4:{saca:4,conta:6}};
+function ponCF(n){Object.assign(CF,CF1,n>1?MU[n]:{});M.pelota.e=n>1?'Cuando todos han decidido, te chiva qué va a hacer el que va primero y puedes cambiar de jugada. A veces se equivoca':M1.p;M.contable.e=`Ganas ${CF.conta}¤ cada vez que ${n>1?'alguien ':''}trabaja, en vez de ${CF.saca}¤`}
+const SH=['b','mej','dob','mz','ds','mano','r'],ver=(m,i)=>{const g=m.ws[i];for(const k of SH)g[k]=m[k];g.sj=g.blk||!m.sj?[]:m.sj.filter(x=>x!=='ench');return g},deja=(m,g)=>{for(const k of SH)m[k]=g[k]};
+const sem=(m,f)=>{const a=rs;rs=m.rs;try{return f()}finally{m.rs=rs;rs=a}};
+const vivos=m=>m.ws.map((_,i)=>i).filter(i=>!m.ws[i].fuera);
+// Quién va primero y quién último: pasos que faltan y, si empatan, dinero
+const orden=m=>vivos(m).sort((a,b)=>{const x=m.ws[a],y=m.ws[b];return (y.d-x.d)||(fijo(y)-fijo(x))||(y.c-x.c)||m.tb[a]-m.tb[b]});
+function nuevoM(n,sd){const m={n,rs:sd,s:0,f:'juega',rep:null,fin:null,chi:null,ult:null};sem(m,()=>{const b=nuevo();b.mz=shuf([...MZ,'ench','ench']);b.ds=[];b.mano=[];reparte(b);for(const k of SH)m[k]=b[k];m.sj=null;
+ // Mismas ofertas para todos: nadie empieza con más suerte
+ m.ws=Array.from({length:n},()=>{const g=structuredClone(b);g.ep=shuf(Object.keys(V2));g.t3=CF.plante;g.fuera=0;return g});m.tb=shuf(m.ws.map((_,i)=>i))});return m}
+// Lo que le toca decidir a cada uno. El jefe es el jugador n
+function faltan(m){if(m.fin)return [];if(m.f==='juega')return [...vivos(m).filter(i=>!m.ws[i].st),...(m.sj?[]:[m.n])];if(m.f==='chiva')return [m.n];if(m.f==='ev')return vivos(m).filter(i=>m.ws[i].op);if(m.f==='asc')return vivos(m).filter(i=>m.ws[i].asc);return []}
+const nca=m=>m.dob?2:1;
+function gastosM(m){const o=Object.keys(M).filter(k=>!m.mej.includes(k)&&m.b>=M[k].p).map(k=>({k:'mej',m:k}));if(!m.dob&&m.b>=CF.dob)o.push({k:'doble'});for(const i of vivos(m)){const g=m.ws[i];if(g.d&&!g.nd&&g.tr<CF.tras.length&&m.b>=trp(g)&&g.st?.a!=='planta')o.push({k:'traba',w:i})}return o}
+function valeM(m,j,d){if(!d||!faltan(m).includes(j))return false;if(j===m.n){if(d.k==='juega')return Array.isArray(d.c)&&d.c.length===nca(m)&&new Set(d.c).size===d.c.length&&d.c.every(x=>m.mano.includes(x));return m.f==='juega'&&gastosM(m).some(o=>o.k===d.k&&o.m===d.m&&o.w===d.w)}
+ if(m.f==='juega')return jugadas(ver(m,j)).some(x=>x.a===d.a&&x.s===d.s);if(m.f==='ev')return m.ws[j].op.includes(d.e);return m.f==='asc'&&(d.si===0||d.si===1)}
+// Aplica una decisión. Devuelve {rep} cuando se ha resuelto el mes, o {gasto} si el jefe ha comprado algo
+function aplica(m,j,d){if(!valeM(m,j,d))return null;return sem(m,()=>{m.rep=m.rep||{r:m.r,g:[],ws:[]};
+ if(j===m.n&&d.k!=='juega'){if(d.k==='traba'){const g=ver(m,d.w);gasta(g,{k:'traba'});deja(m,g)}else{const g=ver(m,0);gasta(g,d);deja(m,g)}m.rep.g.push(d);return {gasto:d}}
+ if(j===m.n){m.sj=[...d.c];if(m.f==='chiva'){m.chi=null;return sig(m,'ev')}}
+ else if(m.f==='juega')m.ws[j].st=structuredClone(d);
+ else if(m.f==='ev'){const g=ver(m,j);(m.rep.ev??={})[j]=d.e;evento(g,d.e);deja(m,g)}
+ else{const g=ver(m,j);asciende(g,d.si);(m.rep.asc??={})[j]=d.si;deja(m,g)}
+ if(faltan(m).length)return {};
+ if(m.f==='juega'){const l=orden(m)[0],g=ver(m,l);if(m.mej.includes('pelota')&&!g.ver&&!g.d){chiva(g);m.chi={w:l,t:g.chi};g.chi=null;m.f='chiva';m.s++;return {}}return sig(m,'ev')}
+ return sig(m,m.f==='ev'?'res':'cierra')})}
+function sig(m,f){if(f==='ev'){for(const i of vivos(m)){const g=m.ws[i];g.f0=foto(ver(m,i));if(g.st.a==='planta')eventos(g)}m.f='ev';m.s++;if(faltan(m).length)return {};f='res'}
+ if(f==='res'){const R=m.rep;R.sj=m.sj;R.b0=m.b;for(const i of vivos(m)){const g=ver(m,i),sj0=g.sj,it=g.st.a==='buy'?g.m[g.st.s]:null;const ev=resuelve(g);deja(m,g);R.ws[i]={a:g.st.a,it,ev:R.ev?.[i],nul:g.nul||!!g.blk,hs:ev.flatMap(e=>e.hs||[]),cam:ev.some(e=>e.cam),je:ev.filter(e=>e.t==='jefe').map(e=>e.id),x:ev.find(e=>e.id==='rese')?.x}}
+  if(m.sj.includes('ench')){const o=orden(m),p=m.ws[o[0]],u=m.ws[o.at(-1)];if(o.length>1&&!p.nul&&!p.blk){const q=Math.min(8,p.c);p.c-=q;u.c+=q;p.H=Math.min(CF.tope,p.H+J.ench.H);R.en={p:o[0],u:o.at(-1),q}}}
+  m.f='asc';m.s++;if(faltan(m).length)return {};}
+ // Fin de mes: se van los que pueden, se pagan las facturas y empieza el siguiente
+ const R=m.rep,g1=[];for(const i of vivos(m)){const g=ver(m,i),e=cierra(g,1);R.ws[i].e=e?.t;if(g.fin?.w===0)g1.push([i,e.s*1000+g.c]);g.st=null}
+ m.dob=0;m.sj=null;m.tb=shuf(m.ws.map((_,i)=>i));{const g=m.ws[0];for(const k of SH)g[k]=m[k];reparte(g);deja(m,g)}m.r++;
+ const cie=()=>{for(const i of vivos(m)){const g=m.ws[i];R.ws[i].f0=g.f0;R.ws[i].f1=foto(ver(m,i));g.f0=null}};
+ if(g1.length){const mx=Math.max(...g1.map(x=>x[1]));m.fin={w:g1.filter(x=>x[1]===mx).map(x=>x[0]),s:mx/1000|0,r:m.r-1};cie()}
+ else if(vivos(m).every(i=>m.ws[i].fin)){m.fin={w:[m.n],r:m.r-1};cie()}
+ else{for(const i of vivos(m)){const g=m.ws[i];if(g.fin){R.ws[i].fuera=1;R.ws[i].f0=g.f0;R.ws[i].f1=foto(ver(m,i));g.fuera=1;continue}const v=ver(m,i),e=mes(v);R.ws[i].pa=-e.s;R.ws[i].ba=e.ba;R.ws[i].ve=[];
+   // Si no llega a fin de mes, se vende solo lo más pequeño que baste
+   while(v.c<0&&v.h.length){const o=[...v.h].sort((a,b)=>C[a].v-C[b].v||mitad(b)-mitad(a)),x=o.find(y=>mitad(y)+v.c>=0)||o.at(-1);vende(v,x);R.ws[i].ve.push(x)}v.c=Math.max(0,v.c);v.t3=CF.plante+(m.mej.includes('pingpong')?1:0)}cie()}
+ R.b1=m.b;m.ult=R;m.rep=null;m.f='juega';m.s++;return {rep:R}}
+// ---- Máquina con varios. Cada trabajador mira por sí mismo; el jefe, por que no se escape ninguno
+const pri=.94;
+function calc(m,N=160){const A=vivos(m),K=(()=>{const q=m.mano;return m.dob?[[q[0],q[1]],[q[0],q[2]],[q[1],q[2]]]:q.map(x=>[x])})(),o=orden(m),en=K.some(k=>k.includes('ench'))&&o.length>1;
+ const X=A.map(i=>{const g=copia(ver(m,i));g.sj=[];const W=g.st?[g.st]:jugadas(g);let ex=0;if(en&&(i===o[0]||i===o.at(-1))){const h=copia(g),v=gana0(g),q=Math.min(8,Math.max(0,m.ws[o[0]].c));if(i===o[0]){h.c-=q;h.H=Math.min(6,h.H+2)}else h.c+=q;ex=gana0(h)-v}
+  const T=W.map(w=>K.map(k=>Math.max(0,Math.min(1,valor(g,w,g.blk?[]:k.filter(x=>x!=='ench'))*(g.d||w.a==='dim'?1:pri)+(k.includes('ench')?ex:0))))),v0=gana0(g);return {i,g,W,T,wt:1/(1.05-Math.min(.97,v0)),a:W.map(()=>0),s:W.map(()=>0)}});
+ const sb=K.map(()=>0),b=K.map(()=>0);let y=0;for(let n=0;n<N;n++){for(const x of X){const k=x.s.indexOf(Math.max(...x.s));x.a[k]++;for(let c=0;c<K.length;c++)sb[c]+=x.T[k][c]*x.wt}y=sb.indexOf(Math.min(...sb));b[y]++;for(const x of X)for(let k=0;k<x.s.length;k++)x.s[k]+=x.T[k][y]}
+ return {X,K,b}}
+function iaM(m,j,r=0,q){if(j===m.n){if(m.f==='chiva'){const {K,X}=calc(m),l=m.chi;const v=K.map((_,k)=>X.reduce((s,x)=>s+x.wt*(x.i===l.w?x.T[0][k]:x.T[0][k]*.3),0));return Math.random()<r?{k:'juega',c:m.sj}:{k:'juega',c:K[v.indexOf(Math.min(...v))]}}
+  const c=q||calc(m);return {k:'juega',c:c.K[sorteo(plano(c.b,r))]}}
+ const g=ver(m,j);if(m.f==='ev'){g.sj=g.sj.length?g.sj:[];return {e:iaEv(g)}}if(m.f==='asc')return {si:iaAsc(g)?1:0};
+ const c=q||calc(m),x=c.X.find(x=>x.i===j),p=x.W.findIndex(w=>w.a==='planta');if(p>=0&&!g.d&&g.H>=CF.tope&&Math.random()>r&&Math.max(...x.s)-x.s[p]<16)return x.W[p];return x.W[sorteo(plano(x.a,r))]}
+function iaGastaM(m,r=0){const o=gastosM(m);if(!o.length||Math.random()<r)return null;
+ // Atrancar: al que puede salir y le llega para pararle, empezando por el más barato
+ const D=vivos(m).filter(i=>m.ws[i].d&&!m.ws[i].nd).map(i=>{const g=m.ws[i],n=saldo(g)+1;let c=0;for(let k=0;k<n;k++)c+=CF.tras[g.tr+k]??99;return {i,n,c}}).filter(x=>x.n>0);D.sort((a,b)=>a.c-b.c);const t=D.find(x=>x.c<=m.b);if(t&&o.some(x=>x.k==='traba'&&x.w===t.i))return {k:'traba',w:t.i};
+ const A=vivos(m),val=f=>A.reduce((s,i)=>{const g=copia(ver(m,i)),w=1/(1.05-Math.min(.97,gana0(g))),a=gana0(g);f(g);return s+w*(a-gana0(g))},0)/A.length;let b=.006,x=null;
+ for(const q of o)if(q.k==='mej'){const v=val(g=>gasta(g,q));if(v>b){b=v;x=q}}if(x)return x;
+ if(o.some(q=>q.k==='doble')&&(D.length||m.b>=CF.dob+(m.r>7?10:4)))return {k:'doble'};return null}
 </script>
 <script>
 const {art,ART,oficina}=(()=>{
@@ -257,6 +324,7 @@ competencia:['#d8e2ea',suelo('#9fb0bd')+R(58,6,30,48,'#55697a')+win(62,10,4,5,6.
 huelga:['#e9c9a8',suelo('#b39a76')+per(20,46,'#55616b',.9,{br:'alto'})+cur(48,46,.95,{br:'alto'})+per(76,46,'#6b7f5a',.9,{br:'alto'})+R(14,6,72,13,'#b23a2e',1)+T(50,15.500,9,w,'HUELGA')+R(31,19,2,8,'#6d3f22')+R(61,19,2,8,'#6d3f22')],
 baja:['#cfdde0',suelo('#9fb5ba')+R(14,34,66,18,'#a9502f',4)+R(10,24,14,28,'#8f4226',4)+R(20,28,16,9,w,4)+O(32,27,6.500,'#e0b08c')+P('M25 26q-1-9 7-9t7 9q-3-4-7-4t-7 4z','#3a2a20')+R(36,28,42,12,'#5f7f9a',4)+R(62,6,26,16,'#2b3340',1)+R(64,8,22,12,'#9fc7d6')],
 whats:['#dfe8d2',suelo('#a8b98f')+R(33,3,34,56,'#2b3340',5)+R(36,8,28,45,'#efe7d6',1)+R(38,11,18,8,w,2)+R(44,22,18,8,'#bfe0b0',2)+R(38,33,20,8,w,2)+R(44,44,18,6,'#bfe0b0',2)+L('M41 15h12M47 26h12M41 37h14','#77808a',1.500)],
+ench:['#e7dcc0',suelo('#b39a76')+per(16,46,'#3f9fb0',.95)+jefe(50,46,1,{br:'fuera'})+per(84,46,'#c98a2b',.95,{br:'alto'})+R(61,25,15,10,'#faf6ec',1)+coin(68,30,4)+L('M26 14q24-12 46 0','#1f7a55',2.5)+L('M66 15l7-1-2-6','#1f7a55',2.5)+L('M11 12l5 5M16 12l-5 5','#b23a2e',2)],
 multa:['#d6dbe2',suelo('#9aa3ad')+per(28,46,'#2f5f9e',1,{br:'fuera'})+R(42,24,15,20,w,1)+L('M45 29h9M45 33h9M45 37h6','#b23a2e',1.500)+jefe(78,46,.95)+L('M70 12l3 4M78 9v5M86 12l-3 4','#b23a2e',2)],
 viral:['#e6d9e6',suelo('#b39fb3')+R(32,4,36,54,'#2b3340',5)+R(35,9,30,42,'#8a4377',1)+P('M45 21l14 9-14 9z',w)+[[18,18],[80,14],[84,34],[14,38]].map(p=>P(`M${p[0]} ${p[1]+4}l-5-5q-2-4 2-5 2 0 3 2 1-2 3-2 4 1 2 5z`,'#b23a2e')).join('')],
 convenio:['#e7dcc0',suelo('#b39a76')+cur(24,46,.95,{br:'fuera'})+G('translate(100 0) scale(-1 1)',jefe(24,46,.95,{br:'fuera'}))+R(40,10,20,24,w,1)+L('M43 15h14M43 20h14M43 25h8','#77808a',1.500)],
@@ -278,7 +346,7 @@ const oficina=()=>`<svg viewBox="0 10 360 154" aria-hidden="true"><rect width="3
 return {art,ART,oficina}})();
 {
 const $=i=>document.getElementById(i),wait=t=>new Promise(r=>setTimeout(r,prisa()?0:t)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const SV='aj-save9',ON='aj-on9',prisa=()=>net&&G&&L.length-G.k>3;let net=null,L=[],G,tok=0,tut=0,tid=0,rival='m',rol=0,vista=0,libre=0,ac,mute=0;const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SV='aj-save10',ON='aj-on10',prisa=()=>net?G&&L.length-G.k>3:mu?mu.lm.x.length-mu.K>2*mu.n+6:0;let net=null,L=[],G,tok=0,tut=0,tid=0,rival='m',rol=0,vista=0,libre=0,ac,mute=0;const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // ?p=2 en la dirección: otro jugador en el mismo navegador, para probar
 const PX=/[?&]p=(\w)/.exec(location.search)?.[1]||'';
 const get=(q,d)=>{try{return JSON.parse(localStorage.getItem(q+PX))??d}catch{return d}},put=(q,v)=>{if(tut)return;try{v==null?localStorage.removeItem(q+PX):localStorage.setItem(q+PX,JSON.stringify(v))}catch{}};
@@ -309,7 +377,7 @@ function pinta(){const q=saldo(G),f=Math.max(0,-q),qd=G.c+q+(G.paga),y=vista===0
  $('din').innerHTML=`<span>${y?'Tu dinero':'Su dinero'}<b>${num(G.c)}${MO}</b></span><span>${y?'Pagarás':'Pagará'}<b class="${f?'m':'g'}">${f}${MO}</b></span><span class="${qd<0?'al':''}">${y?'Te quedarán':'Le quedarán'}<b class="${qd<0?'m':''}">${num(qd)}${MO}</b></span>`;
  $('pres').innerHTML=`<span>${y?'Presupuesto del jefe':'Tu presupuesto'}: <b>${G.b}${MO}</b></span><small>+${gana(G)}${MO} si ${y?'trabajas':'trabaja'}</small>`;
  $('hist').innerHTML=`<span>${(G.hi||[]).filter(x=>x.q!=='M').slice(-2).map(x=>`<p>${x.x}</p>`).join('')||`<p>Lunes, nueve de la mañana. ${T()} sueña con no volver.</p>`}</span><b>Historial</b>`;
- $('zona').innerHTML='';$('mk').innerHTML='';$('act').innerHTML='';$('act').dataset.n=1}
+ $('ofi').hidden=false;$('car').innerHTML='';$('game').classList.remove('mul','mjf');$('zona').innerHTML='';$('mk').innerHTML='';$('act').innerHTML='';$('act').dataset.n=1}
 function flota(t,m){const e=$('din'),s=document.createElement('span');s.className='fl'+(m?' m':'');s.textContent=t;e.append(s);setTimeout(()=>s.remove(),1500)}
 function mercado(toca){$('mk').innerHTML=G.m.map((id,s)=>{if(!id)return '<div class="cd va">Agotado</div>';const c=C[id];return `<button class="cd ${G.c<c.c?'no':''}" data-s="${s}" ${toca?'':'tabindex="-1"'}>${art(id)}<span class="b"><span class="t">${c.n}</span><span class="r">Cuesta <b>${c.c}${MO}</b><br>Avanza <b class="g">${c.v}${PA}</b></span></span></button>`}).join('')+`<button class="cd mio"><span class="b"><span class="t">${vista===0?'Lo que tienes':'Lo que tiene '+T()}</span><span class="r">${G.h.length||'Nada'} ${G.h.length===1?'compra':G.h.length?'compras':'todavía'}</span></span></button>`;
  $('mk').querySelector('.mio').onclick=()=>{ov(`<div class="sh"><h2>${vista===0?'Lo que tienes':'Lo que tiene '+T()}</h2><p>De los ${G.g} pasos hasta la puerta, ${vista===0?'has':'ha'} dado ${Math.min(G.g,renta(G))}.</p>${G.h.map(i=>`<div class="li">${art(i)}<span>${C[i].n}</span><b>${i===G.mr?'0 de ':''}${C[i].v}${PA}</b></div>`).join('')}<button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')};
@@ -318,7 +386,7 @@ function mercado(toca){$('mk').innerHTML=G.m.map((id,s)=>{if(!id)return '<div cl
 // Todo lo que ha pasado, mes a mes, del último al primero
 function historial(){const h=G.hi||[],ms=[...new Set(h.map(x=>x.r))].reverse(),d=(n,i)=>n?`<i class="${n>0?'g':'m'}">${sg(n)}${i}</i>`:'';
  ov(`<div class="sh his"><h2>Historial</h2>${ms.map(r=>`<section><h3>Mes ${r}</h3>${h.filter(x=>x.r===r).map(x=>`<div class="hl ${x.q}"><span>${{T:'Trabajador',J:'Jefe',M:'Facturas'}[x.q]}</span><p>${x.x}</p><em>${d(x.c,MO)}${d(x.p,PA)}${x.H?`<i class="h">Hartazgo ${sg(x.H)}</i>`:''}</em></div>`).join('')}</section>`).join('')||'<p>Todavía no ha pasado nada.</p>'}<button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')}
-$('hist').onclick=()=>{if(!$('ov').classList.contains('on'))historial()};
+$('hist').onclick=()=>{if(!$('ov').classList.contains('on'))mu?historialM():historial()};
 $('din').onclick=()=>{if($('ov').classList.contains('on'))return;const y=vista===0;ov(`<div class="sh"><h2>${MO} El dinero</h2><div class="ad"><div><span>Se gana</span><b>trabajando o con chapuzas</b></div><div><span>Se gasta</span><b>cada mes, en vivir</b></div><div><span>Se invierte</span><b>para avanzar</b></div></div><p>Cada paso que falta hasta la puerta cuesta 1${MO} al mes. ${y?'Te faltan':'Le faltan'} ${Math.max(0,-saldo(G))}. Si el dinero baja de 0, hay embargo.</p><button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')};
 $('har').onclick=()=>{if($('ov').classList.contains('on'))return;ov(`<div class="sh">${art('planta')}<h2>Hartazgo</h2><p>Cada vez que el jefe le hace una faena al trabajador, el hartazgo sube.</p><p>Con ${tope3(G)} o más, el trabajador puede <b>plantarse</b> en lugar de hacer otra cosa. Entonces salen dos sucesos al azar y elige uno. El hartazgo vuelve a 0.</p><p>Si ya ha dimitido, siempre sale al menos uno que para la jugada del jefe.</p><button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')};
 
@@ -330,7 +398,7 @@ async function escena(me,e){if(prisa())return;const d=e.a&&e.b?chips(e.a,e.b):''
  ov(`<div class="esc ${e.mal?'mal':e.bien?'bien':''}"><div class="di">${e.sobre||art(e.id)}${e.sello?`<span class="se ${e.bien?'si':'no'}">${e.sello}</span>`:''}</div><div class="tx">${e.h?`<h2>${e.h}</h2>`:''}<p>${e.p}</p>${J[e.id]?`<div class="ef"><b>Qué hace esta jugada</b>${mon(J[e.id].e)}.${e.por?` <span>${e.por}</span>`:''}</div>`:''}${d}</div>${e.fija?'':'<small>Toca para seguir</small>'}${e.fija?`<button class="p" id="x">${e.fija}</button>`:''}</div>`);
  if(e.son)e.son.forEach(([f,t,w],i)=>beep(f,.22,w||'triangle',i*.13));else e.mal?(beep(220,.2,'sawtooth'),beep(165,.35,'sawtooth',.16)):e.bien?(beep(660,.12),beep(880,.2,'triangle',.1)):beep(420,.06);
  if(e.mal)try{navigator.vibrate?.(60)}catch{}
- await new Promise(r=>{salta=r;if(e.fija)$('x').onclick=r;else setTimeout(()=>{if(salta===r)$('ov').onclick=r},350)});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
+ await new Promise(r=>{salta=r;if(e.fija)$('x').onclick=r;else setTimeout(()=>{if(salta===r)$('ov').onclick=r},350);if(mu||net)setTimeout(r,20000*TM)});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
 const ELLA=x=>x[Math.random()*x.length|0];
 function cuenta(e){const t=T(),b=B(),j=J[e.id],o=(id,h,p,x={})=>({id,h,p,...x}),con={a:e.a,b:e.b},i=e.i&&C[e.i].n,low=s=>s[0].toLowerCase()+s.slice(1);
  // Si le pillan, una escena por jugada; lo que cambia sale en la última
@@ -360,9 +428,11 @@ async function narra(me,evs){evs.forEach(e=>{if(e)e.r=e.t==='vuelve'?G.r-1:G.r})
 // Una por una: la que ya se sabe (partida a distancia), la de la máquina o la de quien tiene el móvil
 async function decide(me,j,ok,t,maq,pide){const s=await sabe(me,j,ok,t);if(me!==tok)return;let d=s;
  if(d===undefined){if(hum(j)){if(!solo()&&!net&&vista!==j){const p=new Promise(r=>{ov(`<div class="sh big"><h2>Pásale el móvil a ${nm(j)}</h2><p>${j?'Es el jefe. Lo que haga es secreto.':'Es quien trabaja. Le toca decidir.'}</p><button class="p" id="x">Soy ${nm(j)}</button></div>`);$('x').onclick=r});await p;if(me!==tok)return;ov('')}
-   vista=j;pinta();d=await new Promise(pide);if(me!==tok)return;libre=0}
+   vista=j;pinta();d=await(net?plazo(net.g.id+G.r+(G.f==='deuda'?'d'+G.h.length:G.f),G.f==='jefe'?90:G.f==='trab'?G.r===1?90:60:30,pide,()=>defecto(maq),maq):new Promise(pide));if(me!==tok)return;libre=0}
   else{if(solo())vista=hum(0)?0:1;pinta();msg(t);await wait(j?900:1100);if(me!==tok)return;d=maq()}}
  anota(d);return d}
+// Lo que se juega si se acaba el tiempo
+const defecto=maq=>({jefe:()=>({k:'juega',c:shufL(G.mano).slice(0,ncar(G))}),trab:()=>({a:G.d?'aguanta':'work'}),chiva:()=>({k:'juega',c:[...G.sj]}),evento:()=>G.op[0],asc:()=>0})[G.f]?.()??maq(),shufL=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 // El jefe: gasta su presupuesto si quiere y prepara su jugada (o dos)
 const verMer=()=>{ov(`<div class="sh"><h2>Lo que puede comprar ${T()}</h2><p>Tiene ${num(G.c)}${MO}.</p>${G.m.map(i=>i?`<div class="li ${G.c<C[i].c?'noo':''}">${art(i)}<span>${C[i].n}<br><small>Cuesta ${C[i].c}${MO}${G.c<C[i].c?', no le llega':''}</small></span><b>${C[i].v}${PA}</b></div>`:'').join('')}<button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')};
 const tienda=(r,cerrada)=>{if(G.d&&!G.nd){const mx=G.tr>=CF.tras.length,ok=!mx&&G.b>=trp(G),ps=saldo(G)+1;$('mk').innerHTML=`<div id="tie"><h3>Usa tu presupuesto para pararle</h3><button class="mj dob ${ok?'':'no'}" id="tra">${art('traba')}<span><b>Atrancar la puerta: 1 paso más lejos</b>${mx?'No puedes más este mes':`${trp(G)}${MO}`}</span></button>${G.blk||G.dob?'':`<button class="mj dob ${G.b<CF.dob?'no':''}" id="trd">${art('doble')}<span><b>Doble jugada, solo este mes</b>${CF.dob}${MO}</span></button>`}<p>${ps>0?`A ${T()} ${ps===1?'no le sobra ningún paso: con 1':`le sobran ${pasos(ps-1)}: con ${ps}`} más lejos no podrá salir.`:`Ahora mismo no llega a la puerta. ¡Bien!`} Cada vez que la atrancas cuesta más: ${CF.tras.slice(0,-1).join(', ')} y ${CF.tras.at(-1)} monedas.</p></div>`;
@@ -382,8 +452,8 @@ const ficha=id=>{const c=C[id];ov(`<div class="sh">${art(id)}<h2>${c.n}</h2><p>C
 function cambio(f){const h=structuredClone(G);f(h);const l=(t,x,y,b)=>x===y?'':`<div><span>${t}</span><b><s>${num(x)} →</s> <span class="${b?'g':'m'}">${num(y)}</span></b></div>`,q=h.c+Math.min(0,saldo(h));
  return `<div class="ad">${l(MO+' Tu dinero',G.c,h.c,h.c>G.c)}${l(PA+' Pasos hasta la puerta',falta(G),falta(h),falta(h)<falta(G))}${l(MO+' Te quedarán el mes que viene',G.c+Math.min(0,saldo(G)),q,q>=0)}</div>${q<0?'<p class="av">Cuidado: no llegarás a fin de mes y tendrás que malvender algo.</p>':''}`}
 const pideT=r=>{libre=1;const o=jugadas(G),hay=a=>o.find(m=>m.a===a),P=hay('planta'),D=hay('dim'),W=hay('work'),Z=hay('chap')&&!(tut&&G.r<6),A=hay('aguanta');
- const ve=G.ver&&G.sj.length;msg(!G.sj.length?'Este mes tu jefe no puede hacer nada':ve?'Lo has leído en su grupo: ha elegido la marcada':G.dob?'¡Cuidado! Ha preparado DOS de estas tres':G.d?'Última jugada de tu jefe: una de estas tres':'Tu jefe ha preparado una de estas tres. ¿Qué haces?');
- $('zona').innerHTML=G.sj.length?`<div class="tj">${G.mano.map(i=>cartaJ(i,0,ve?G.sj.includes(i)?'sel':'noo':'')).join('')}</div>`:'';
+ const ve=G.ver&&G.sj.length,na=mu?G.blk:!G.sj.length;msg(mu&&!na?ve?'Lo has leído en su grupo: ha elegido la marcada':G.ver?'Espera un poco y verás cuál elige tu jefe':G.dob?'¡Cuidado! Prepara DOS de estas tres':G.d?'Última jugada de tu jefe: una de estas tres':'Tu jefe prepara una de estas tres. ¿Qué haces?':na?'Este mes tu jefe no puede hacer nada':ve?'Lo has leído en su grupo: ha elegido la marcada':G.dob?'¡Cuidado! Ha preparado DOS de estas tres':G.d?'Última jugada de tu jefe: una de estas tres':'Tu jefe ha preparado una de estas tres. ¿Qué haces?');
+ $('zona').innerHTML=!na?`<div class="tj">${G.mano.map(i=>cartaJ(i,0,ve?G.sj.includes(i)?'sel':'noo':'')).join('')}</div>`:'';
  if(!G.d)mercado(1).forEach(b=>b.onclick=()=>{const s=+b.dataset.s,id=G.m[s],c=C[id],ok=G.c>=c.c;beep(420,.05);ov(`<div class="sh">${art(id)}<h2>${c.n}</h2>${ok?cambio(h=>{h.c-=c.c;h.h.push(id)}):`<p>Cuesta ${c.c}${MO} y avanza ${pasos(c.v)}. Te faltan ${c.c-G.c}${MO}.</p>`}<button class="p" id="buy" ${ok?'':'disabled'}>${ok?`Comprar por ${c.c}${MO}`:'No te llega'}</button><button class="o" id="x">Volver</button></div>`);$('x').onclick=()=>ov('');$('buy').onclick=()=>{ov('');r({a:'buy',s})}});
  const bs=[];if(D)bs.push(['dimi','p lat','¡Dimitir!','Aguanta un mes y ganas']);if(A)bs.push(['agu','p','Aguantar','Que pase lo que tenga que pasar']);if(W)bs.push(['work',D?'':'p','Trabajar',`${sueldo(G)}${MO}. Más seguro`]);if(Z)bs.push(['chap','ch','Chapuza',`${CF.chap}${MO}. Si te pillan, nada`]);if(P)bs.push(['plan','des','Plantarse','A ver qué pasa']);
  $('act').innerHTML=bs.map(b=>`<button id="${b[0]}" class="${b[1]}">${b[2]}<small>${b[3]}</small></button>`).join('');$('act').dataset.n=bs.length;
@@ -426,7 +496,7 @@ async function final(e){const w=G.fin.w,me=++tok;if(net){hecho.add(net.g.id);put
 function empieza(p,g){ov('');G=g||nuevo();p.forEach((q,i)=>Object.assign(G.p[i],q));vista=solo()?+hum(1):1-0;if(!solo())vista=-1;show('game');(async()=>{const me=++tok;vista=Math.max(vista,0);pinta();if(!tut&&await escena(me,{id:vista&&solo()?'trama':'work',h:vista&&solo()?`Eres el jefe`:solo()?'Quieres dejar el trabajo':`${nm(0)} contra ${nm(1)}`,p:solo()?vista?`${nm(0)} quiere dejar la empresa. Tienes 12 meses para impedirlo.`:`La puerta está a ${CF.gastos} pasos. Cada inversión te acerca. Tienes hasta el mes 12 para dimitir.`:`${nm(0)} trabaja y quiere irse. ${nm(1)} es el jefe y lo va a impedir.`,fija:'Empezar'}))return;if(!solo()&&!net)vista=-1;bucle()})()}
 
 // ---------- Menú ----------
-function home(){tok++;sal();cuelga();tid++;tut=0;$('co').innerHTML='';$('game').classList.remove('tut');ov('');show('home');const s=get('aj-stat4',0);$('stat').textContent=s?`Contra la máquina: ${s.w} ganadas, ${s.l} perdidas`:''}
+function home(){tok++;paraC();mu=null;ponCF(1);sal();cuelga();tid++;tut=0;$('co').innerHTML='';$('game').classList.remove('tut');ov('');show('home');const s=get('aj-stat4',0);$('stat').textContent=s?`Contra la máquina: ${s.w} ganadas, ${s.l} perdidas`:''}
 // ---------- A distancia ----------
 // Los dos móviles juegan la misma partida con la misma semilla y solo comparten la lista de decisiones (L), siempre entera: si se pierde un envío, el siguiente lo arregla.
 let sala=null,uid=get('aj-uid',''),bus=null,cod='';const hecho=new Set(get('aj-hecho',[]));
@@ -448,35 +518,45 @@ if(!uid){uid=Math.random().toString(36).slice(2,12);put('aj-uid',uid)}
 const di=o=>sala?.presence(o).catch(()=>{});
 const anota=d=>{if(!net)return;if(L.length<=G.k){L.push(structuredClone(d));di({l:L});put(ON,{...get(ON,{g:net.g,G,c:cod}),L})}G.k++};
 // La decisión que ya se conoce, o la del otro móvil cuando llegue. Nada, si la tiene que tomar quien tiene este móvil (o la máquina)
-async function sabe(me,j,ok,t){if(!net)return undefined;let n=0;if(L.length<=G.k){if(hum(j))return;if(solo())vista=hum(0)?0:1;pinta();msg(t)}
- while(L.length<=G.k){await new Promise(r=>setTimeout(r,200));if(me!==tok)return;n=esta(G.p[j].uid)?0:n+1;if(n===20)msg(`${nm(j)} se ha desconectado. Si no vuelve, sal con la X`);if(n===0&&$('msg').textContent.includes('desconectado'))msg(t)}
+async function sabe(me,j,ok,t){if(!net)return undefined;let n=0,q=Date.now();if(L.length<=G.k){if(hum(j))return;if(solo())vista=hum(0)?0:1;pinta();msg(t)}
+ while(L.length<=G.k){await new Promise(r=>setTimeout(r,200));if(me!==tok)return;n=esta(G.p[j].uid)?0:n+1;if(n===20)msg(`${nm(j)} se ha desconectado. Si no vuelve, sal con la X`);if(n===0&&$('msg').textContent.includes('desconectado'))msg(t);if((n>300*TM||Date.now()-q>200000*TM)&&!$('gana')){$('act').innerHTML='<button id="gana" class="p">No responde. Terminar y ganar</button>';$('gana').onclick=()=>{di({gan:net.g.id});plantado(nm(j))}}}
  const d=L[G.k];let v=0;try{v=ok(d)}catch{}if(v){pinta();return d}borra();ov('<div class="sh"><h2>Los móviles no coinciden</h2><p>Esta partida no puede seguir. Empezad otra.</p><button class="p" id="x">Volver</button></div>');tok++;$('x').onclick=home}
-const gente=()=>(sala?.peers()||[]).filter(p=>p.presence.u===p.id),esta=u=>gente().some(p=>p.id===u&&p.vivo),lista=()=>gente().filter(p=>p.vivo&&p.presence.e==='espera').slice(0,1);
+const gente=()=>(sala?.peers()||[]).filter(p=>p.presence.u===p.id),esta=u=>gente().some(p=>p.id===u&&p.vivo);
 const nomb=n=>esc(String(n||'').slice(0,10))||'Jugador';
 const valeG=g=>g&&typeof g.id==='string'&&Number.isInteger(g.sd)&&Array.isArray(g.pl)&&g.pl.length===2&&g.pl.every(x=>Array.isArray(x)&&typeof x[0]==='string')&&g.pl.some(x=>x[0]===uid);
 // Alguien ha abandonado: la partida se acaba para todos y se borra
-function plantado(n){hecho.add(net.g.id);put('aj-hecho',[...hecho].slice(-20));borra();tok++;libre=0;$('sal').hidden=true;msg('');ov(`<div class="sh big"><h2>${n} ha abandonado</h2><p>Has ganado la partida.</p><button class="p" id="x">Menú</button></div>`);$('x').onclick=home;beep(523,.2,'triangle');beep(784,.3,'triangle',.18)}
-function abandona(){if(net){hecho.add(net.g.id);put('aj-hecho',[...hecho].slice(-20));di({a:net.g.id})}borra();home()}
-function oye(){for(const p of gente()){const {g,l,a:ab}=p.presence;if(net&&!hecho.has(net.g.id)&&ab===net.g.id){const x=G.p.find(y=>y.uid===p.id);if(x)return plantado(x.nom)}if(!valeG(g)||!Array.isArray(l))continue;
+function plantado(n){paraC();hecho.add(net.g.id);put('aj-hecho',[...hecho].slice(-20));borra();tok++;libre=0;$('sal').hidden=true;msg('');ov(`<div class="sh big"><h2>${n} ha abandonado</h2><p>Has ganado la partida.</p><button class="p" id="x">Menú</button></div>`);$('x').onclick=home;beep(523,.2,'triangle');beep(784,.3,'triangle',.18)}
+function abandona(){if(net){hecho.add(net.g.id);put('aj-hecho',[...hecho].slice(-20));di({a:net.g.id})}else if(mu){hecho.add(mu.g.id);put('aj-hecho',[...hecho].slice(-20));if(!mu.fin)di({a:mu.g.id});put(ON,null);return home()}borra();home()}
+function oye(){if(mu)return oyeM();for(const p of gente()){const {g,l,a:ab}=p.presence;if(net&&!hecho.has(net.g.id)&&ab===net.g.id){const x=G.p.find(y=>y.uid===p.id);if(x)return plantado(x.nom)}if(net&&!hecho.has(net.g.id)&&p.presence.gan===net.g.id){hecho.add(net.g.id);borra();tok++;paraC();ov('<div class="sh big"><h2>Has tardado demasiado</h2><p>La otra persona ha terminado la partida.</p><button class="p" id="x">Menú</button></div>');$('x').onclick=home;return}
+  if(bus&&valeMG(p.presence.mg)&&valeL(p.presence.ml)&&!hecho.has(p.presence.mg.id)&&p.presence.e==='juega'){const a=get(ON,0),mg=p.presence.mg,ml=p.presence.ml,z=a&&a.mu&&a.g.id===mg.id;return arrancaM(mg,z&&(a.lm.t>ml.t||a.lm.t===ml.t&&a.lm.x.length>ml.x.length)?a.lm:ml,z)}
+  if(bus&&p.presence.mg?.v>V)return espera('Hay una versión nueva del juego. Cierra la página y vuelve a tocar el enlace.');
+  if(!valeG(g)||!Array.isArray(l))continue;
   if(net?.g.id===g.id){if(l.length>L.length)L=structuredClone(l)}
   else if(!hecho.has(g.id)&&(p.presence.e==='juega'||get(ON,0)?.g?.id===g.id)&&(bus||net&&!L.length&&g.id<net.g.id)){if(g.v!==V){if(bus){bus=null;espera('Uno de los dos tiene una versión antigua del juego. Cerrad la página, volved a tocar el enlace y empezad otra vez.')}return}const a=get(ON,0);arranca(g,l,a&&a.g.id===g.id?a:0);return}}
  if(bus)espera()}
-function arranca(g,l,a){bus=null;tut=0;net={g:structuredClone(g)};L=structuredClone(a&&a.L.length>l.length?a.L:l);
+function arranca(g,l,a){bus=null;tut=0;mu=null;ponCF(1);autos=0;net={g:structuredClone(g)};L=structuredClone(a&&a.L.length>l.length?a.L:l);
  if(a){G=a.G;rs=G.rs}else{rs=g.sd;G=nuevo();G.k=0;g.pl.forEach((x,i)=>Object.assign(G.p[i],{uid:x[0],nom:nomb(x[1]),tipo:x[0]===uid?'h':'r'}))}
  di({u:uid,n:get('aj-yo','')||'',e:'juega',g:net.g,l:L});ov('');if(a){vista=hum(0)?0:1;show('game');bucle()}else empieza(G.p.map(p=>({...p})),G)}
 function sal(){bus=null;if(!net&&!sala)return;net=null;rs=null;L=[];di({e:'fuera'})}
 function cuelga(){sala?.fin();sala=null;cod='';if(location.hash)history.replaceState(null,'',location.pathname)}
-let invi=0,t0=0;const V=9;
-function espera(t){const o=lista(),url=location.origin+location.pathname+'#'+cod;
- const h=t?`<p>${t}</p>`:!sala?.on()?Date.now()-t0>12000?'<p>No se puede conectar. Prueba con otra red (wifi o datos). Lo sigo intentando.</p>':'<p class="esp">Conectando...</p>':`${invi||o.length?'':'<button class="p" id="lwa">Enviar invitación</button><p>Mándale el enlace por WhatsApp. Solo tiene que tocarlo.</p>'}<div class="sl">${[get('aj-yo',''),...o.map(p=>p.presence.n)].map((n,i)=>`<div class="seat"><b>${nomb(n)}${i?'':' (tú)'}</b></div>`).join('')}</div>${o.length?`<button class="p" id="lgo">Empezar con ${nomb(o[0].presence.n)}</button><p>Uno será el trabajador y el otro, el jefe. En la revancha se cambian los papeles.</p>`:`<p class="esp">${invi?'Esperando a quien te ha invitado...':'Esperando a que entre...'}</p>`}`;
+let invi=0,t0=0;const V=10;
+const pend=()=>gente().filter(p=>p.vivo&&p.presence.e==='espera');let acep=new Set,noo=new Set;
+// El jefe sale al azar entre quienes menos veces lo han sido en esta sala
+function sorteaJefe(us){const k=get('aj-jefes',0),h=k&&k.c===cod?k.n:{},m=Math.min(...us.map(u=>h[u]||0)),o=us.filter(u=>(h[u]||0)===m),j=o[Math.random()*o.length|0];put('aj-jefes',{c:cod,n:{...h,[j]:(h[j]||0)+1}});return j}
+function espera(t){const url=location.origin+location.pathname+'#'+cod,yo=`<div class="seat"><b>${nomb(get('aj-yo',''))} (tú)</b></div>`;let h;
+ if(t)h=`<p>${t}</p>`;else if(!sala?.on())h=Date.now()-t0>12000?'<p>No se puede conectar. Prueba con otra red (wifi o datos). Lo sigo intentando.</p>':'<p class="esp">Conectando...</p>';
+ else if(!invi){const q=pend().filter(p=>!noo.has(p.id)),d=q.filter(p=>acep.has(p.id)).slice(0,4),f=q.filter(p=>!acep.has(p.id));
+  h=`${d.length<4?`<button class="${d.length?'o':'p'}" id="lwa">Enviar invitación</button>`:''}${q.length?'':'<p>Mándala por WhatsApp. Podéis jugar de 2 a 5 personas.</p>'}<div class="sl">${yo}${d.map(p=>`<div class="seat"><b>${nomb(p.presence.n)}</b><button data-n="${esc(p.id)}">Quitar</button></div>`).join('')}${f.map(p=>`<div class="seat pe"><b>${nomb(p.presence.n)}<small>quiere entrar</small></b><button data-n="${esc(p.id)}">No</button>${d.length<4?`<button class="p" data-a="${esc(p.id)}">Aceptar</button>`:''}</div>`).join('')}</div>${d.length?`<button class="p" id="lgo">Empezar: ${d.length+1} jugadores</button><p>${d.length>1?'Uno será el jefe, al azar. Los demás, cada uno por su cuenta: gana el primero que se vaya.':'Uno será el trabajador y el otro, el jefe, al azar.'}</p>`:f.length?'':'<p class="esp">Esperando a que entre alguien...</p>'}`}
+ else{const H=pend().find(p=>p.presence.h),ac=H?.presence.ac||[],de=ac.includes(uid),no=(H?.presence.no||[]).includes(uid);h=`<div class="sl">${yo}${H?[H,...pend().filter(p=>p!==H&&ac.includes(p.id))].map(p=>`<div class="seat"><b>${nomb(p.presence.n)}</b></div>`).join(''):''}</div>${!H?'<p class="esp">Esperando a quien te ha invitado...</p>':no?`<p>${nomb(H.presence.n)} no te ha dejado entrar en esta partida.</p>`:de?`<p class="esp">Estás dentro. Falta que ${nomb(H.presence.n)} empiece la partida...</p>`:`<p class="esp">Falta que ${nomb(H.presence.n)} te acepte...</p>`}`}
  if($('lx').dataset.h===h)return;$('lx').innerHTML=h;$('lx').dataset.h=h;
+ const avisa=()=>{put('aj-acep',{c:cod,n:[...acep]});di({h:1,ac:[...acep],no:[...noo]});espera()};$('lx').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{beep(660,.1);acep.add(b.dataset.a);avisa()});$('lx').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{acep.delete(b.dataset.n);noo.add(b.dataset.n);avisa()});
  if($('lwa'))$('lwa').onclick=async()=>{const b=$('lwa'),x='¿Jugamos a Adiós, jefe? Toca el enlace:';if(navigator.share)try{await navigator.share({text:x,url});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);b.textContent='Enlace copiado. Pégalo en WhatsApp'}catch{b.insertAdjacentHTML('afterend','<input id="lur" readonly>');$('lur').value=url;$('lur').select()}};
- if($('lgo'))$('lgo').onclick=()=>{const q=lista();if(!q.length)return espera();const y=[uid,get('aj-yo','')],z=[q[0].id,String(q[0].presence.n||'').slice(0,10)],u=get('aj-ult',0),r=u&&u.u===z[0]?1-u.rol:Math.random()*2|0,pl=r?[z,y]:[y,z];arranca({id:Date.now().toString(36)+uid.slice(0,4),sd:Math.random()*2**31|0,v:V,pl},[],0)}}
-async function entra(c,inv){const gu=get(ON,0);if(gu&&gu.c!==c)put(ON,null);tok++;sal();if(sala&&sala.cod!==c)cuelga();cod=c;invi=inv;history.replaceState(null,'','#'+c);rs=null;ov('');show('lobby');$('ln').value=get('aj-yo','')||'';$('lh').textContent=inv?'Te han invitado a jugar':'Cada uno en su móvil';bus=1;t0=Date.now();
+ if($('lgo'))$('lgo').onclick=()=>{const q=pend().filter(p=>acep.has(p.id)).slice(0,4);if(!q.length)return espera();const P=[[uid,get('aj-yo','')||''],...q.map(p=>[p.id,String(p.presence.n||'').slice(0,10)])],j=sorteaJefe(P.map(x=>x[0])),pl=[...P.filter(x=>x[0]!==j),P.find(x=>x[0]===j)],g={id:Date.now().toString(36)+uid.slice(0,4),sd:Math.random()*2**31|0,v:V,pl};pl.length>2?arrancaM(g,{t:1,by:uid,x:[]},0):arranca(g,[],0)}}
+async function entra(c,inv){const gu=get(ON,0);if(gu&&gu.c!==c)put(ON,null);tok++;sal();if(sala&&sala.cod!==c)cuelga();cod=c;invi=inv;history.replaceState(null,'','#'+c);rs=null;ov('');show('lobby');$('ln').value=get('aj-yo','')||'';$('lh').textContent=inv?'Te han invitado a jugar':'Nueva partida';bus=1;t0=Date.now();mu=null;if(!inv)put('aj-host',c);if(acep.c!==c){const q=get('aj-acep',0);acep=new Set(q&&q.c===c?q.n:[]);acep.c=c}noo.clear();
  if(!sala){espera('Conectando...');let s;try{s=await canal(c)}catch{if(cod===c)espera('No se puede conectar. Comprueba que tienes internet y vuelve a intentarlo.');return}if(cod!==c||sala)return s.fin();sala=s;s.onPeers(oye);}
- di({u:uid,n:get('aj-yo','')||'',e:'espera',g:null,l:null,a:null});oye()}
+ di({u:uid,n:get('aj-yo','')||'',e:'espera',g:null,l:null,a:null,gan:null,mg:null,ml:null,mo:null,h:inv?null:1,ac:inv?null:[...acep],no:inv?null:[]});oye()}
 const lejos=()=>entra(cod||b64(crypto.getRandomValues(new Uint8Array(12))),cod?invi:0);
-async function sigue(){const a=get(ON,0);if(!a)return home();await entra(a.c,0);if(net||!sala)return;const b=get(ON,0);if(b)arranca(b.g,[],b),oye()}
+async function sigue(){const a=get(ON,0);if(!a)return home();await entra(a.c,get('aj-host','')===a.c?0:1);if(net||mu||!sala)return;if(a.mu)return arrancaM(a.g,a.lm,1);const b=get(ON,0);if(b)arranca(b.g,[],b),oye()}
 $('ln').oninput=()=>{put('aj-yo',$('ln').value.trim());if(sala&&bus){di({n:$('ln').value.trim()});espera()}};$('lb').onclick=()=>{put(ON,null);home()};$('gon').onclick=()=>lejos();
 const NOM=['Carmen','Paco','Lola','Toni','Nati','Iker'];
 function prep(t){rival=t;show('set');$('nom').value=get('aj-yo','')||'';$('otro').hidden=t==='m';ps()}
@@ -484,8 +564,107 @@ function ps(){$('seats').innerHTML=[['work','Trabajador','Invierte y vete antes 
 $('go').onclick=()=>{const t=$('nom').value.trim();put('aj-yo',t);const y={nom:esc(t)||'Jugador 1',tipo:'h'},o={nom:rival==='m'?NOM.filter(a=>a!==y.nom)[Math.random()*5|0]:esc($('nom2').value.trim())||'Jugador 2',tipo:rival};empieza(rol?[o,y]:[y,o])};
 $('sb').onclick=home;$('g2').onclick=()=>prep('m');$('g3').onclick=()=>prep('h');$('tuto').onclick=()=>tutorial(0);$('tutj').onclick=()=>tutorial(1);
 const vuelve=()=>{rs=null;G=get(SV,0);if(!G)return home();show('game');ov('');vista=solo()?+hum(1):-1;if(vista<0)vista=0;bucle()};
-$('quit').onclick=()=>{const r=net?G.p.filter((p,j)=>!hum(j)).map(p=>p.nom).join(' y '):'';$('sal').innerHTML=`<div class="sh"><h2>${tut?'¿Salir del tutorial?':'¿Abandonar la partida?'}</h2>${tut?'':`<p>${net?`Ganará ${r}. `:''}No podrás volver a ella.</p>`}<button class="p" id="s1">${tut?'Sí, salir':'Sí, abandonar'}</button><button class="o" id="s0">No, seguir jugando</button></div>`;$('sal').hidden=false;$('s1').onclick=()=>{$('sal').hidden=true;abandona()};$('s0').onclick=()=>$('sal').hidden=true};
+$('quit').onclick=()=>{const r=mu?'':net?G.p.filter((p,j)=>!hum(j)).map(p=>p.nom).join(' y '):'';$('sal').innerHTML=`<div class="sh"><h2>${tut?'¿Salir del tutorial?':'¿Abandonar la partida?'}</h2>${tut?'':`<p>${mu?'La máquina seguirá por ti. ':net?`Ganará ${r}. `:''}No podrás volver a ella.</p>`}<button class="p" id="s1">${tut?'Sí, salir':'Sí, abandonar'}</button><button class="o" id="s0">No, seguir jugando</button></div>`;$('sal').hidden=false;$('s1').onclick=()=>{$('sal').hidden=true;abandona()};$('s0').onclick=()=>$('sal').hidden=true};
 
+// ---------- Contador de tiempo (solo cuando cada uno juega en su móvil) ----------
+const TM=window.TIEMPO||1;let cr=null,autos=0;
+const crono=(k,s,fin)=>{if(cr?.k!==k)cr={k,s,t:Date.now()+s*1000*TM};cr.fin=fin},paraC=()=>{if(cr)cr.fin=null;$('tmp').innerHTML=''};
+setInterval(()=>{if(!cr?.fin)return;const q=Math.max(0,cr.t-Date.now())/1000/TM,u=q<=15;$('tmp').innerHTML=`<i class="${u?'u':''}" style="width:${100*q/cr.s}%"></i>${u?`<b>${Math.ceil(q)}</b>`:''}`;if(q<=0){const f=cr.fin;cr.fin=null;$('tmp').innerHTML='';f()}},250);
+// Muestra la decisión con su plazo. Si se acaba, decide def(); a la tercera seguida, juega la máquina por él hasta que vuelva a tocar
+const plazo=(k,s,pide,def,maq)=>new Promise(r=>{let ya=0;const f=(d,a)=>{if(ya)return;ya=1;autos=a?autos+1:0;paraC();r(d)};crono(k,autos>1?6:s,()=>{ov('');f(autos>1?maq():def(),1)});pide(d=>f(d,0))});
+
+// ---------- Varios jugadores ----------
+// Uno de los móviles ordena las decisiones de todos en una sola lista (ml). Los demás le mandan las suyas (mo) y siguen esa lista.
+// Si ese móvil desaparece, otro coge el relevo con un número de turno mayor (t). X va siempre al día; M es lo que se ve en pantalla
+let mu=null;const COL=['#d9962a','#3f9fb0','#9a6bc4','#d0604f'];
+const valeMG=g=>g&&typeof g.id==='string'&&g.v===V&&Number.isInteger(g.sd)&&Array.isArray(g.pl)&&g.pl.length>2&&g.pl.length<6&&g.pl.every(x=>Array.isArray(x)&&typeof x[0]==='string')&&g.pl.some(x=>x[0]===uid),valeL=l=>l&&Number.isInteger(l.t)&&Array.isArray(l.x);
+const rehaz=x=>{const m=nuevoM(mu.n,mu.g.sd);for(const e of x)aplica(m,e[1],e[2]);return m};
+const nomM=i=>mu.nom[i],yoM=i=>i===mu.yo,guM=()=>put(ON,{mu:1,g:mu.g,lm:mu.lm,c:cod,at:Date.now()});
+function arrancaM(g,lm,sigue){bus=null;tut=0;net=null;const n=g.pl.length-1;ponCF(n);mu={g,n,nom:g.pl.map(x=>nomb(x[1])),yo:g.pl.findIndex(x=>x[0]===uid),lm:structuredClone(lm),out:[],ido:new Set,ids:new Set,sM:-1,t0:Date.now(),sin:0,reps:[],nov:''};
+ // Dos personas con el mismo nombre: se numeran
+ mu.nom=mu.nom.map((x,i)=>mu.nom.indexOf(x)!==i?`${x.slice(0,8)} ${i+1}`:x);
+ mu.lm.x.forEach(e=>mu.ids.add(e[0]));mu.X=rehaz(mu.lm.x);mu.M=nuevoM(n,g.sd);mu.K=0;if(sigue||mu.lm.x.length)while(mu.K<mu.lm.x.length){const e=mu.lm.x[mu.K++],r=aplica(mu.M,e[1],e[2]);if(r?.rep)mu.reps.push(r.rep)}
+ autos=0;cr=null;di({u:uid,n:get('aj-yo','')||'',e:'juega',mg:g,ml:mu.lm,mo:null,g:null,l:null});guM();ov('');show('game');bucleM(!mu.K)}
+const mandaM=()=>{mu.out=mu.out.filter(o=>o.s>=mu.X.s);di({mo:{g:mu.g.id,o:mu.out},ml:mu.lm});guM()};
+const enviaM=(s,d,z)=>{mu.out.push({i:uid.slice(0,4)+Date.now().toString(36)+(Math.random()*99|0),s,d,z:z?1:0});mandaM();ticM()};
+function adopta(l){const a=mu.lm,b=structuredClone(l);if(!(b.t>a.t||b.t===a.t&&b.by===a.by&&b.x.length>a.x.length))return;
+ const k=Math.min(a.x.length,b.x.length);let i=0;while(i<k&&a.x[i][0]===b.x[i][0])i++;mu.lm=b;mu.ids=new Set(b.x.map(e=>e[0]));
+ if(i<a.x.length)mu.X=rehaz(b.x);else for(const e of b.x.slice(i))aplica(mu.X,e[1],e[2]);
+ if(i<mu.K){mu.M=rehaz(b.x);mu.K=b.x.length;mu.fir=''}guM()}
+function oyeM(){for(const p of gente()){const q=p.presence,j=mu.g.pl.findIndex(x=>x[0]===p.id);if(j<0)continue;if(q.a===mu.g.id&&!mu.ido.has(j)){mu.ido.add(j);mu.nov=`${nomM(j)} se ha ido. Sigue la máquina por ${j===mu.n?'el jefe':'él'}`;mu.fir=''}if(q.mg?.id===mu.g.id&&valeL(q.ml))adopta(q.ml)}ticM()}
+// Cada cuarto de segundo: si este móvil es el que ordena, recoge lo de todos y suple a quien falta
+function ticM(){if(!mu||mu.fin||!sala)return;const g=mu.g,now=Date.now(),on=j=>j===mu.yo||!mu.ido.has(j)&&esta(g.pl[j][0]),k=g.pl.findIndex(x=>x[0]===mu.lm.by);
+ if(k!==mu.yo){if(on(k)){mu.sin=0;return}mu.sin||=now;const r=g.pl.findIndex((_,j)=>on(j));if(r!==mu.yo||!sala.on()||now-mu.sin<(mu.ido.has(k)?600:20000*TM))return;mu.lm={t:mu.lm.t+1,by:uid,x:mu.lm.x};mu.sin=0;di({ml:mu.lm})}
+ const X=mu.X;let c=0;if(mu.sM!==X.s){mu.sM=X.s;mu.t0=now}
+ const mete=(i,j,d,z)=>{if(mu.ids.has(i)||!valeM(X,j,d))return;const e=[i,j,structuredClone(d),z|0];aplica(X,j,e[2]);mu.ids.add(i);mu.lm.x.push(e);c=1};
+ for(let j=0;j<=mu.n;j++){if(mu.ido.has(j))continue;const o=j===mu.yo?mu.out:(q=>q?.g===g.id&&Array.isArray(q.o)?q.o:[])(gente().find(p=>p.id===g.pl[j][0])?.presence.mo);for(const x of o)if(x.s===X.s)mete(x.i,j,x.d,x.z)}
+ if(mu.sM===X.s&&sala.on()){const w=(now-mu.t0)/TM;for(const j of faltan(X)){const u=mu.lm.x.filter(e=>e[1]===j).slice(-2),dos=u.length===2&&u.every(e=>e[3]===2),li=mu.ido.has(j)?1500:!on(j)?(dos?5000:45000):165000;if(w<li)continue;const s=X.s,d=j===mu.n&&X.f==='juega'&&iaGastaM(X,.1)||iaM(X,j,.1);mete('m'+mu.lm.t+'.'+mu.lm.x.length,j,d,2);if(X.s!==s)break}}
+ if(c){mu.lm={...mu.lm};di({ml:mu.lm});guM();ticM()}}
+setInterval(()=>mu&&ticM(),300);
+
+// ---------- Lo que se ve ----------
+const muneco=(c,caja)=>`<svg viewBox="0 0 22 28" aria-hidden="true"><path d="M4 27v-9q0-6 7-6t7 6v9z" fill="${c}"/><circle cx="11" cy="7" r="5.500" fill="#e9b48c"/><path d="M5.200 7q-.5-6 5.800-6t5.800 6q-2-3-5.800-3T5.200 7z" fill="#33251e"/>${caja?'<path d="M6 17h11v7H6z" fill="#c99a62" stroke="#7a5a32"/>':''}</svg>`;
+// El pasillo: una fila por trabajador, todos hacia la misma puerta
+function pasillo(){const m=mu.M,jefe=mu.yo===mu.n,f=i=>-fijo(m.ws[i]),mx=Math.max(CF.gastos,...m.ws.map((_,i)=>f(i))),fa=faltan(m),o=[...m.ws.keys()].sort((a,b)=>yoM(b)-yoM(a)||a-b);
+ return `<div class="car ${jefe?'cj2':''}">${o.map(i=>{const g=m.ws[i],q=Math.max(0,f(i)),ok=m.f==='juega'&&!fa.includes(i)&&!g.fuera;return `<div class="cl ${yoM(i)?'yo':''} ${g.fuera?'noo':''} ${g.d?'dd':''}"><span class="cn">${nomM(i)}${ok?'<em>✓</em>':''}${jefe?`<small>${g.c}${MO} <u>${Array.from({length:g.t3||3},(_,k)=>`<i class="${k<g.H?'f':''}"></i>`).join('')}</u></small>`:''}</span><span class="ct" style="--n:${mx}"><span style="left:${100*(1-q/mx)}%">${muneco(COL[i],g.d)}</span></span><b>${g.fuera?'':g.d?'¡Se va!':q?`${q}${PA}`:'¡Llegó!'}</b></div>`}).join('')}</div>`}
+function pintaM(){const m=mu.M,jefe=mu.yo===mu.n,i=jefe?orden(m)[0]??0:mu.yo;G=ver(m,i);G.p=[{nom:nomM(i),tipo:jefe?'r':'h'},{nom:nomM(mu.n),tipo:jefe?'h':'r'}];vista=jefe?1:0;pinta();
+ $('ofi').hidden=true;$('car').innerHTML=pasillo();$('game').classList.add('mul');$('game').classList.toggle('mjf',jefe);$('game').classList.remove('ult');
+ if(jefe)$('pres').innerHTML=`<span>Tu presupuesto: <b>${m.b}${MO}</b></span><small>+${gana(G)}${MO} por quien trabaje</small>`;
+ const av=mu.nov||(m.r===1?jefe?'Barras rojas: hartazgo. Si se llenan, puede plantarse':'Toca una carta para ver qué hace':'');$('hist').innerHTML=av?`<p>${av}</p>`:'';$('hist').hidden=!av}
+// Las cartas enseñan lo justo; al tocarlas se explica el resto
+const toca3=()=>{$('zona').querySelectorAll('div.cj').forEach((e,k)=>{const i=mu.M.mano[k];e.onclick=()=>{const j=J[i],L=orden(mu.M);beep(330,.06);ov(`<div class="sh">${art(i)}<h2>${j.n}</h2><p>${mon(j.e)}.</p><p>${i==='ench'?`Ahora sería de ${nomM(L[0])} a ${nomM(L.at(-1))}.`:j.si?`Solo te pilla si ${{w:'trabajas',b:'compras o haces una chapuza'}[j.si]}.`:'Te afecta hagas lo que hagas.'}</p>${j.H>0?`<p>Si te pilla, tu hartazgo sube ${j.H}.</p>`:''}<button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')}});if(mu.reps.length){const b=document.createElement('button');b.className='o hb2';b.textContent='Historial';b.onclick=historialM;$('mk').append(b)}}
+const esperaM=()=>{const m=mu.M,fa=faltan(m).filter(j=>j!==mu.yo),g=m.ws[mu.yo];
+ msg(g?.fuera?'Para ti se acabó el año. ¿Se escapará alguien?':m.f==='ev'?`¡${fa.map(nomM).join(' y ')} se planta${fa.length>1?'n':''}!`:m.f==='asc'?`Ascenso sobre la mesa: ${fa.map(nomM).join(' y ')} se lo piensa${fa.length>1?'n':''}`:m.f==='chiva'?'El pelota entra en el despacho del jefe...':fa.length?`Listo. Falta${fa.length>1?'n':''} ${fa.map(j=>j===mu.n?'el jefe':nomM(j)).join(', ').replace(/, ([^,]*)$/,' y $1')}`:'Listo...')};
+// Pantalla del jefe: una jugada para todos, y abajo lo que puede comprar
+const quienes={w:'trabajen',b:'compren o hagan una chapuza'};
+function pideJM(r){const m=mu.M,n=nca(m),sel=new Set(),D=vivos(m).filter(i=>m.ws[i].d&&!m.ws[i].nd),L=orden(m);
+ msg(n>1?'Elige DOS jugadas para todos':D.length?`¡${D.map(nomM).join(' y ')} se va${D.length>1?'n':''}! Última oportunidad`:'Elige una jugada. Afecta a todos');
+ const pz=()=>{$('zona').innerHTML=`<div class="tj">${m.mano.map(i=>cartaJ(i,1,sel.has(i)?'sel':'')).join('')}</div>`;if(n>1){$('act').innerHTML=`<button id="dos" class="p" ${sel.size===2?'':'disabled'}>Preparar las dos</button>`;$('dos').onclick=()=>{beep(220,.15);r({k:'juega',c:[...sel]})}}
+  $('zona').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const i=b.dataset.j,j=J[i];beep(330,.06);if(n>1){sel.has(i)?sel.delete(i):sel.size<2&&sel.add(i);return pz()}
+   ov(`<div class="sh">${art(i)}<h2>${j.n}</h2><p>${mon(j.e)}.</p><p>${i==='ench'?`Ahora sería de ${nomM(L[0])} a ${nomM(L.at(-1))}.`:j.si?`Pillas a todos los que ${quienes[j.si]} este mes.`:'Afecta a todos.'}</p>${j.H>0?`<p class="av">A quien pilles, el hartazgo le sube ${j.H}.</p>`:''}<button class="p" id="buy">Preparar en secreto</button><button class="o" id="x">Volver</button></div>`);$('x').onclick=()=>ov('');$('buy').onclick=()=>{ov('');beep(220,.15);r({k:'juega',c:[i]})}})};pz();
+ const tr=D.map(i=>{const g=m.ws[i],s=saldo(g)+1,mx=g.tr>=CF.tras.length,ok=!mx&&m.b>=trp(g);return `<button class="mj dob ${ok?'':'no'}" data-t="${i}">${art('traba')}<span><b>Atrancar la puerta a ${nomM(i)}</b>${mx?'No puedes más este mes':`${trp(g)}${MO}. ${s>0?`Hace falta ${s} ${s===1?'vez':'veces'}`:'Ya no llega'}`}</span></button>`}).join('');
+ $('mk').innerHTML=`<div id="tie">${tr}${m.dob?'':`<button class="mj dob ${m.b<CF.dob?'no':''}" data-m="doble">${art('doble')}<span><b>Doble jugada, solo este mes</b>${CF.dob}${MO}</span></button>`}<div class="mjs">${Object.keys(M).map(k=>{const t=m.mej.includes(k);return `<button class="mj ${t?'ya':m.b<M[k].p?'no':''}" data-m="${k}">${art(k)}<span><b>${M[k].n}</b>${t?'Ya es tuyo':`${M[k].p}${MO}`}</span></button>`}).join('')}</div></div>`;
+ $('mk').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('no')){caja();r({k:'traba',w:+b.dataset.t})}});
+ $('mk').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,d=k==='doble',p=d?CF.dob:M[k].p,t=!d&&m.mej.includes(k),ok=!t&&m.b>=p;beep(420,.05);ov(`<div class="sh">${art(k)}<h2>${d?'Doble jugada':M[k].n}</h2><p>${d?'Este mes preparas dos de tus tres jugadas.':mon(M[k].e)+'.'}</p>${t?'<p>Ya es tuyo.</p>':`<button class="p" id="buy" ${ok?'':'disabled'}>${ok?`Comprar por ${p}${MO}`:`Te faltan ${p-m.b}${MO}`}</button>`}<button class="o" id="x">Volver</button></div>`);$('x').onclick=()=>ov('');if($('buy'))$('buy').onclick=()=>{ov('');caja();r(d?{k:'doble'}:{k:'mej',m:k})}})}
+// Una sola escena al mes para todos: qué carta era, a quién pilla y qué cambia para ti
+const HACE=w=>({work:'Trabaja',chap:'Hace una chapuza',buy:`Compra: ${C[w.it]?.n}`,planta:w.ev?V2[w.ev].n:'Se planta',aguanta:'Aguanta',dim:'Presenta su dimisión'})[w.a];
+const filaR=(w,i,sj)=>{const p=w.hs.length,l=!p&&(w.nul||['work','chap','buy'].includes(w.a)&&sj.some(x=>J[x].si));return `<div class="rf ${yoM(i)?'yo':''}"><span>${muneco(COL[i])}</span><p><b>${yoM(i)?'Tú':nomM(i)}</b>${HACE(w)}</p>${p?'<em class="m">Pillado</em>':l?'<em class="g">Se libra</em>':''}</div>`};
+async function revela(me,R){if(prisa())return;const y=R.ws[mu.yo],jefe=mu.yo===mu.n,n=R.ws.filter(w=>w?.hs.length).length,a=y?{...y.f0,b:0}:{},b=y?{...y.f1,b:0}:{},de=R.g.filter(x=>x.k==='mej').map(x=>M[x.m].n);
+ const tuyo=jefe?`<div class="ry"><p>${R.sj.some(x=>J[x].si)?`Has pillado a <b>${n}</b> de ${R.ws.filter(Boolean).length}. `:''}<span class="nw">Presupuesto: ${R.b0} → ${R.b1}${MO}</span></p></div>`:!y?'':`<div class="ry">${chips(a,b)||'<p>Te quedas como estabas.</p>'}<p>${y.cam?`Las cámaras te han grabado: <span class="nw">pierdes ${CF.cams}${MO}.</span> `:''}${R.asc?.[mu.yo]?'Has aceptado el ascenso. ':''}${y.pa>0?`<span class="nw">Ya has pagado ${y.pa}${MO}</span> por los pasos que te faltan.`:''}${y.ve?.length?` No llegabas a fin de mes: has vendido ${y.ve.map(x=>C[x].n).join(' y ')}.`:''}</p></div>`;
+ ov(`<div class="esc rev"><div class="rc">${R.sj.map(x=>`<div>${art(x)}<p><b>${J[x].n}</b>${mon(J[x].e)}</p></div>`).join('')}</div>${R.en?`<p class="re2">${R.en.q}${MO} de <b>${nomM(R.en.p)}</b> pasan a <b>${nomM(R.en.u)}</b></p>`:''}<div class="rr">${R.ws.map((w,i)=>w?filaR(w,i,R.sj):'').join('')}</div>${de.length?`<p class="re2">El jefe estrena: <b>${de.join(' y ')}</b></p>`:''}${tuyo}<small>Toca para seguir</small></div>`);
+ const mal=!jefe&&y?.hs.length;mal?(beep(220,.2,'sawtooth'),beep(165,.35,'sawtooth',.16)):beep(jefe&&n?660:420,.1);if(mal)try{navigator.vibrate?.(60)}catch{}
+ await new Promise(r=>{salta=r;setTimeout(r,25000*TM);setTimeout(()=>{if(salta===r)$('ov').onclick=r},500)});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
+// Lo importante (plantarse, dimitir, volver) lo ve todo el mundo; lo demás va en la escena del mes
+async function cuentaM(me,R){const G0=G,con=async(i,e)=>{G=ver(mu.M,i);G.p=[{nom:nomM(i)},{nom:nomM(mu.n)}];for(const x of cuenta(e))if(await escena(me,x))return 1};
+ for(const [i,e] of Object.entries(R.ev||{}))if(await con(+i,{t:'evento',id:e}))return 1;
+ if(await revela(me,R))return 1;
+ for(const [i,w] of R.ws.entries()){if(w?.a==='dim'&&await con(i,{t:'dim'}))return 1;if(w?.e==='vuelve'&&await con(i,{t:'vuelve',s:Math.min(-1,w.f1.i-w.f1.g)}))return 1}G=G0}
+function historialM(){ov(`<div class="sh his"><h2>Historial</h2>${[...mu.reps].reverse().map(R=>`<section><h3>Mes ${R.r}: ${R.sj.map(x=>J[x].n).join(' y ')}</h3><div class="rr">${R.ws.map((w,i)=>w?filaR(w,i,R.sj):'').join('')}</div></section>`).join('')||'<p>Todavía no ha pasado nada.</p>'}<button class="o" id="x">Cerrar</button></div>`);$('x').onclick=()=>ov('')}
+async function bucleM(nueva){const me=++tok,N=mu.n,jefe=mu.yo===N;mu.fir='';pintaM();
+ if(nueva&&await escena(me,jefe?{id:'trama',h:'Te ha tocado ser el jefe',p:`${N} empleados quieren irse. Cada jugada tuya les afecta a todos. Si nadie se va antes de acabar el año, ganas.`,fija:'Empezar'}:{id:'work',h:'Quieres dejar el trabajo',p:`Tu jefe es ${nomM(N)}. Gana el primero que llegue a la puerta, dimita y aguante un mes. Cada uno va por su cuenta.`,fija:'Empezar'}))return;
+ for(;;){if(me!==tok)return;const m=mu.M;
+  if(mu.K<mu.lm.x.length){const e=mu.lm.x[mu.K++],r=aplica(m,e[1],e[2]);
+   if(r?.gasto){const d=r.gasto;mu.nov=d.k==='mej'?`El jefe compra: ${M[d.m].n.toLowerCase()}`:d.k==='doble'?'¡Cuidado! El jefe prepara DOS jugadas':`El jefe atranca la puerta a ${nomM(d.w)}`;if(!jefe)beep(300,.1)}
+   if(r?.rep){paraC();ov('');mu.reps.push(r.rep);mu.nov='';if(await cuentaM(me,r.rep))return;mu.fir=''}continue}
+  if(m.fin)return finalM(me);
+  if(mu.g.pl.every((x,j)=>j===mu.yo||mu.ido.has(j))){mu.fin=1;paraC();hecho.add(mu.g.id);put('aj-hecho',[...hecho].slice(-20));put(ON,null);ov('<div class="sh big"><h2>Se han ido todos</h2><p>Has ganado la partida.</p><button class="p" id="x">Menú</button></div>');$('x').onclick=home;return}
+  const s=m.s,toca=faltan(m).includes(mu.yo),pen=mu.out.find(o=>o.s===s&&!mu.ids.has(o.i));
+  if(pen&&mu.X.s===s&&!valeM(mu.X,mu.yo,pen.d)){mu.out=mu.out.filter(o=>o!==pen);continue}
+  const fir=[s,toca&&!pen,m.b,m.mej.length,m.dob,m.ws.map(g=>g.tr),faltan(m),jefe?0:ver(m,mu.yo).ver&&m.sj,mu.nov].join('|');
+  if(fir!==mu.fir&&(!$('ov').classList.contains('on')||!(toca&&!pen))){const q=$('ov').classList.contains('on'),z=(q=>q&&getComputedStyle(q).display!=='none'?scrollY:0)($('game'));mu.fir=fir;if(!q){pintaM();
+   if(toca&&!pen){const r=d=>{autos=0;paraC();enviaM(s,d);mu.fir=''},f=m.f,g=G,seg=f!=='juega'?30:jefe||m.r===1?90:60;
+    const def=()=>jefe?{k:'juega',c:f==='chiva'?m.sj:shuf([...m.mano]).slice(0,nca(m))}:f==='ev'?{e:m.ws[mu.yo].op[0]}:f==='asc'?{si:0}:{a:m.ws[mu.yo].d?'aguanta':'work'};
+    crono(mu.g.id+s,autos>1?6:seg,()=>{ov('');const d=autos>1?iaM(mu.X,mu.yo):def();autos++;enviaM(s,d,1);mu.fir=''});
+    if(f==='juega')jefe?pideJM(r):pideT(r);else if(f==='chiva'){G={...ver(m,m.chi.w),blk:0,chi:m.chi.t,sj:m.sj};G.p=[{nom:nomM(m.chi.w)},{nom:nomM(N)}];pideC(r)}else if(f==='ev')pideE(e=>r({e}));else pideA(x=>r({si:x}))}
+   else{if(m.f==='juega'&&!jefe&&!G.fuera&&m.mano.length)$('zona').innerHTML=`<div class="tj">${m.mano.map(i=>cartaJ(i,0)).join('')}</div>`;esperaM()}toca3();scrollTo(0,z)}}
+  await new Promise(r=>setTimeout(r,120))}}
+async function finalM(me){const m=mu.M,w=m.fin.w,N=mu.n,jg=w[0]===N;mu.fin=1;paraC();const ns=w.map(nomM).join(' y '),yo=w.includes(mu.yo);
+ if(!jg){if(await escena(me,{id:'dimite',h:`¿Aguanta ${ns}?`,p:'Último día del mes. Hacen cuentas delante de todos.'}))return;if(await escena(me,{id:'dimite',h:'Dimisión aceptada',p:`${ns} se va. ${nomM(N)} se queda sin palabras, y los demás, mirando.`,sello:'ACEPTADA',bien:1,son:[[523],[659],[784],[1046]]}))return}
+ else if(await escena(me,{id:'reloj',h:'Se acabó el año',p:`Todos siguen en su mesa. ${nomM(N)} les regala un reloj, para que no lleguen tarde.`,mal:mu.yo!==N}))return;
+ hecho.add(mu.g.id);put('aj-hecho',[...hecho].slice(-20));put(ON,null);
+ (yo?[523,659,784,1046,1318]:[392,330,262]).forEach((f,i)=>beep(f,.35,'triangle',i*.15));const o=[...m.ws.keys()].sort((a,b)=>w.includes(b)-w.includes(a)||fijo(m.ws[b])-fijo(m.ws[a]));
+ ov(`<div class="fin ${jg?'fj':'ft'}" id="end">${jg?'':Array.from({length:26},(_,i)=>`<i class="cf" style="left:${i*3.9}%;background:${['#e9b949','#faf6ec','#7fcfa6','#b23a2e'][i%4]};animation-delay:${(i*37%20)/10}s"></i>`).join('')}<span class="gn">${yo?'Has ganado':'Gana '+ns}</span><h2>${jg?'Hasta el lunes':'¡Adiós, jefe!'}</h2>${jg?art('reloj'):'<img src="img/portada.jpg" alt="">'}<div class="rr ro">${o.map(i=>`<div class="rf ${yoM(i)?'yo':''}"><span>${muneco(COL[i],w.includes(i))}</span><p><b>${nomM(i)}</b>${w.includes(i)?`Se va en el mes ${Math.min(m.fin.r,12)}`:(q=>q>0?`A ${pasos(q)} de la puerta`:'En la puerta, pero sin salir')(-fijo(m.ws[i]))}</p></div>`).join('')}</div><button class="p" id="rv">Revancha</button><button id="mn" class="o">Menú</button></div>`);
+ $('rv').onclick=()=>{mu=null;ponCF(1);lejos()};$('mn').onclick=home}
 // ---------- Tutorial ----------
 const vis=q=>[...document.querySelectorAll(q)].find(e=>e.getClientRects().length);
 // Partidas con guion. Cada entrada es un mes: m, las tres jugadas; j, la que elige el jefe; t, lo que hace el trabajador; e, su suceso
@@ -565,7 +744,7 @@ async function tutorial(q){const id=++tid,TOT=q?20:25;tut=1;let n=0;const co=$('
   await tip('#agu','El último mes','Tu jefe hace su última jugada. Ya no puedes trabajar ni comprar, solo aguantar. <b>Tócalo</b> y cruza los dedos.',1);co.innerHTML='';
  }catch(e){if(e!=='fin')throw e}}
 const ha=location.hash.slice(1);home();
-const abre=h=>{if(!/^[\w-]{16}$/.test(h))return;const a=get(ON,0);a&&a.c===h?sigue():entra(h,1)};
+const abre=h=>{if(!/^[\w-]{16}$/.test(h))return;const a=get(ON,0);a&&a.c===h?sigue():entra(h,get('aj-host','')===h?0:1)};
 // Si el móvil recarga la página a mitad de partida, se vuelve a ella sin pasar por el menú. Pasada media hora, se borra
 const viva=q=>{const a=get(q,0);if(a&&!(Date.now()-a.at<18e5)){put(q,null);return 0}return a};const vO=viva(ON),vS=viva(SV);
 if(/^[\w-]{16}$/.test(ha))abre(ha);else if(vO)sigue();else if(vS)vuelve();
