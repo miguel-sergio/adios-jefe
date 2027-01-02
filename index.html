@@ -24,14 +24,23 @@ button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5}b
 <section id="home" class="scr on">
 <div class="hero"><img src="img/portada.jpg" alt="Un hombre descansa en una hamaca con el sombrero sobre la cara"></div>
 <h1>Adiós, jefe</h1><p>Un trabajador quiere irse. Su jefe no piensa dejarle.</p>
-<div class="bt"><div class="dt"><button id="tuto" class="p">Tutorial del trabajador</button><button id="tutj" class="p">Tutorial del jefe</button></div><button id="g2">Contra la máquina</button><button id="g3">Dos en este móvil</button><button id="gon">Crear partida<small>De 2 a 5, cada uno en su móvil</small></button></div><p id="stat"></p>
+<div class="bt"><button id="gc" class="p">Crear partida</button><div class="dt"><button id="tuto">Tutorial del trabajador</button><button id="tutj">Tutorial del jefe</button></div><button id="bglo">Glosario</button></div>
 </section>
+
+<style>
+#crear,#glo{padding:22px 18px 28px;gap:14px}#crear h2,#glo h2{font-size:28px}#crear .op{text-align:left;padding:14px 16px;display:grid;gap:3px}#crear .op b{font-size:20px}#crear .op span{font-weight:500;font-size:15px}
+#njs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#njs button:not(.p){background:#cfd3c8}#cuan{display:grid;gap:8px}#njx{font-size:15px;color:#cfdcd6}
+#gt{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:3px 18px 6px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}#gt button{flex:none;min-height:44px;padding:8px 14px;font-size:16px}#gt button:not(.p){background:none;color:var(--pa);box-shadow:inset 0 0 0 1.5px #ffffff55}#gl{display:grid;gap:9px}#gl>p{color:#cfdcd6}.gf{display:grid;grid-template-columns:104px minmax(0,1fr);background:var(--pa);color:var(--k);border-radius:12px;overflow:hidden;align-items:center}.gf .art{height:100%;min-height:82px;aspect-ratio:auto}.gf>div{padding:9px 12px;display:grid;gap:3px;line-height:1.25}.gf b{font-size:17px;line-height:1.15}.gf p{font-size:15px}.gf small{font-size:14px;color:var(--mu);font-weight:700}.gf .et{margin:0 0 2px}
+</style>
+<section id="crear" class="scr"><h2>Crear partida</h2><button id="gon" class="op"><b>Cada uno en su móvil</b><span>De 2 a 5 jugadores, compartiendo un enlace</span></button><button id="g3" class="op"><b>Dos en este móvil</b><span>1 contra 1, pasándoos el móvil</span></button><button id="g2" class="op"><b>Contra la máquina</b><span>De 2 a 5 jugadores, tú eliges</span></button><button id="cx" class="o">Volver</button></section>
+<section id="glo" class="scr"><h2>Glosario</h2><div id="gt"></div><div id="gl"></div><button id="gx" class="o">Volver</button></section>
+
 
 <style>
 #set{padding:22px 18px 28px;gap:16px}#set h2{font-size:28px}.seat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--dk);border-radius:12px;padding:10px 12px 10px 14px}.seat button{min-height:44px;padding:8px 14px;font-size:16px}.seat button:not(.p){background:none;color:var(--pa);box-shadow:inset 0 0 0 1.5px #ffffff55}
 #nom,#nom2,#ln{font:600 18px Archivo,Arial,sans-serif;padding:12px 14px;border-radius:10px;border:0;width:100%;background:var(--pa);color:var(--k)}#set label{display:grid;gap:6px;font-weight:600}#seats{display:grid;grid-template-columns:1fr 1fr;gap:10px}#otro[hidden]{display:none!important}.rol{display:grid;gap:5px;padding:0 0 12px;overflow:hidden;align-content:start}.rol b{font-size:19px}.rol span{font-weight:500;font-size:15px;padding:0 8px}.rol:not(.p){background:#cfd3c8}
 </style>
-<section id="set" class="scr"><h2>Nueva partida</h2><label for="nom">Tu nombre<input id="nom" maxlength="10" autocomplete="off"></label><label for="nom2" id="otro">Nombre de la otra persona<input id="nom2" maxlength="10" autocomplete="off"></label><h3>Tú eres</h3><div id="seats"></div><button id="go" class="p">Empezar</button><button id="sb" class="o">Volver</button></section>
+<section id="set" class="scr"><h2>Nueva partida</h2><label for="nom">Tu nombre<input id="nom" maxlength="10" autocomplete="off"></label><label for="nom2" id="otro">Nombre de la otra persona<input id="nom2" maxlength="10" autocomplete="off"></label><div id="cuan"><h3>¿Cuántos jugáis, contándote a ti?</h3><div id="njs"></div><p id="njx"></p></div><h3>Tú eres</h3><div id="seats"></div><button id="go" class="p">Empezar</button><button id="sb" class="o">Volver</button></section>
 
 <style>
 #lobby{padding:22px 18px 28px;gap:16px}#lobby h2{font-size:28px}#lobby label{display:grid;gap:6px;font-weight:600}#lx,.sl{display:grid;gap:12px}#lx p{line-height:1.35}#lur{width:100%;font-size:16px;padding:10px;border-radius:8px;border:0}#lx .seat{font-size:18px;min-height:52px}.esp{animation:la2 1.4s infinite}@keyframes la2{50%{opacity:.4}}
@@ -193,7 +202,7 @@ function iaAsc(g){const h=copia(g),k=copia(g);h.asc=0;asciende(k,1);cierra(h,1);
 function iaV(g){let b,m=-1;for(const i of new Set(g.h)){const h=copia(g);vende(h,i);const v=gana0(h)+(h.c>=0?.1:0);if(v>m){m=v;b=i}}return b}
 // ---- Varios trabajadores contra un jefe. Cada trabajador es una partida g como la de dos; lo del jefe es común y se copia al entrar y al salir
 // Todo sale de la semilla y de la lista de decisiones, en orden: con lo mismo, todos los móviles llegan a lo mismo
-const CF1={...CF},M1={p:M.pelota.e,c:M.contable.e},MU={2:{saca:4,conta:6,caja:14},3:{saca:4,conta:6},4:{saca:4,conta:6}};
+const CF1={...CF},M1={p:M.pelota.e,c:M.contable.e},MU={2:{caja:13},3:{saca:2,conta:4,caja:12},4:{saca:2,conta:4,caja:12}};
 function ponCF(n){Object.assign(CF,CF1,n>1?MU[n]:{});M.pelota.e=n>1?'Cuando todos han decidido, te chiva qué va a hacer el que va primero y puedes cambiar de jugada. A veces se equivoca':M1.p;M.contable.e=`Ganas ${CF.conta}¤ cada vez que ${n>1?'alguien ':''}trabaja, en vez de ${CF.saca}¤`}
 const SH=['b','mej','dob','mz','ds','mano','r'],ver=(m,i)=>{const g=m.ws[i];for(const k of SH)g[k]=m[k];g.sj=g.blk||!m.sj?[]:m.sj.filter(x=>x!=='ench');return g},deja=(m,g)=>{for(const k of SH)m[k]=g[k]};
 const sem=(m,f)=>{const a=rs;rs=m.rs;try{return f()}finally{m.rs=rs;rs=a}};
@@ -346,7 +355,7 @@ const oficina=()=>`<svg viewBox="0 10 360 154" aria-hidden="true"><rect width="3
 return {art,ART,oficina}})();
 {
 const $=i=>document.getElementById(i),wait=t=>new Promise(r=>setTimeout(r,prisa()?0:t)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const SV='aj-save10',ON='aj-on10',prisa=()=>net?G&&L.length-G.k>3:mu?mu.lm.x.length-mu.K>2*mu.n+6:0;let net=null,L=[],G,tok=0,tut=0,tid=0,rival='m',rol=0,vista=0,libre=0,ac,mute=0;const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SV='aj-save11',ON='aj-on11',prisa=()=>net?G&&L.length-G.k>3:mu?!mu.loc&&mu.lm.x.length-mu.K>2*mu.n+6:0;let net=null,L=[],G,tok=0,tut=0,tid=0,rival='m',rol=0,vista=0,libre=0,ac,mute=0;const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // ?p=2 en la dirección: otro jugador en el mismo navegador, para probar
 const PX=/[?&]p=(\w)/.exec(location.search)?.[1]||'';
 const get=(q,d)=>{try{return JSON.parse(localStorage.getItem(q+PX))??d}catch{return d}},put=(q,v)=>{if(tut)return;try{v==null?localStorage.removeItem(q+PX):localStorage.setItem(q+PX,JSON.stringify(v))}catch{}};
@@ -398,7 +407,7 @@ async function escena(me,e){if(prisa())return;const d=e.a&&e.b?chips(e.a,e.b):''
  ov(`<div class="esc ${e.mal?'mal':e.bien?'bien':''}"><div class="di">${e.sobre||art(e.id)}${e.sello?`<span class="se ${e.bien?'si':'no'}">${e.sello}</span>`:''}</div><div class="tx">${e.h?`<h2>${e.h}</h2>`:''}<p>${e.p}</p>${J[e.id]?`<div class="ef"><b>Qué hace esta jugada</b>${mon(J[e.id].e)}.${e.por?` <span>${e.por}</span>`:''}</div>`:''}${d}</div>${e.fija?'':'<small>Toca para seguir</small>'}${e.fija?`<button class="p" id="x">${e.fija}</button>`:''}</div>`);
  if(e.son)e.son.forEach(([f,t,w],i)=>beep(f,.22,w||'triangle',i*.13));else e.mal?(beep(220,.2,'sawtooth'),beep(165,.35,'sawtooth',.16)):e.bien?(beep(660,.12),beep(880,.2,'triangle',.1)):beep(420,.06);
  if(e.mal)try{navigator.vibrate?.(60)}catch{}
- await new Promise(r=>{salta=r;if(e.fija)$('x').onclick=r;else setTimeout(()=>{if(salta===r)$('ov').onclick=r},350);if(mu||net)setTimeout(r,20000*TM)});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
+ await new Promise(r=>{salta=r;if(e.fija)$('x').onclick=r;else setTimeout(()=>{if(salta===r)$('ov').onclick=r},350);if(mu&&!mu.loc||net)setTimeout(r,20000*TM)});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
 const ELLA=x=>x[Math.random()*x.length|0];
 function cuenta(e){const t=T(),b=B(),j=J[e.id],o=(id,h,p,x={})=>({id,h,p,...x}),con={a:e.a,b:e.b},i=e.i&&C[e.i].n,low=s=>s[0].toLowerCase()+s.slice(1);
  // Si le pillan, una escena por jugada; lo que cambia sale en la última
@@ -487,7 +496,7 @@ async function final(e){const w=G.fin.w,me=++tok;if(net){hecho.add(net.g.id);put
  if(w===0){if(await escena(me,{id:'dimite',h:`¿Aguanta ${t}?`,p:'Último día del mes. Hacen cuentas delante de todos.'}))return;
   if(await escena(me,{id:'dimite',h:'Dimisión aceptada',p:`${e.s?`${t} está en la puerta, y de sobra.`:`${t} llega justo, pero llega.`} ${b} se queda sin palabras.`,sello:'ACEPTADA',bien:1,son:[[523],[659],[784],[1046]]}))return;pinta();await wait(1500);if(me!==tok)return}
  else if(await escena(me,{id:'reloj',h:'Se acabó el año',p:`${t} sigue en su mesa. ${b} le regala un reloj, para que no llegue tarde.`,mal:1}))return;
- const yo=solo()?+hum(1):-1,gano=yo===w;if(solo()&&!tut&&!net){const s=get('aj-stat4',{w:0,l:0});gano?s.w++:s.l++;put('aj-stat4',s)}
+ const yo=solo()?+hum(1):-1,gano=yo===w;
  if(net){const k=G.p.find((_,j)=>!hum(j));put('aj-ult',{u:k.uid,rol:yo})}
  (gano||yo<0?[523,659,784,1046,1318]:[392,330,262]).forEach((f,i)=>beep(f,.35,'triangle',i*.15));
  const fr=FR[Math.random()*FR.length|0];
@@ -496,7 +505,7 @@ async function final(e){const w=G.fin.w,me=++tok;if(net){hecho.add(net.g.id);put
 function empieza(p,g){ov('');G=g||nuevo();p.forEach((q,i)=>Object.assign(G.p[i],q));vista=solo()?+hum(1):1-0;if(!solo())vista=-1;show('game');(async()=>{const me=++tok;vista=Math.max(vista,0);pinta();if(!tut&&await escena(me,{id:vista&&solo()?'trama':'work',h:vista&&solo()?`Eres el jefe`:solo()?'Quieres dejar el trabajo':`${nm(0)} contra ${nm(1)}`,p:solo()?vista?`${nm(0)} quiere dejar la empresa. Tienes 12 meses para impedirlo.`:`La puerta está a ${CF.gastos} pasos. Cada inversión te acerca. Tienes hasta el mes 12 para dimitir.`:`${nm(0)} trabaja y quiere irse. ${nm(1)} es el jefe y lo va a impedir.`,fija:'Empezar'}))return;if(!solo()&&!net)vista=-1;bucle()})()}
 
 // ---------- Menú ----------
-function home(){tok++;paraC();mu=null;ponCF(1);sal();cuelga();tid++;tut=0;$('co').innerHTML='';$('game').classList.remove('tut');ov('');show('home');const s=get('aj-stat4',0);$('stat').textContent=s?`Contra la máquina: ${s.w} ganadas, ${s.l} perdidas`:''}
+function home(){tok++;paraC();mu=null;ponCF(1);sal();cuelga();tid++;tut=0;$('co').innerHTML='';$('game').classList.remove('tut');ov('');show('home');}
 // ---------- A distancia ----------
 // Los dos móviles juegan la misma partida con la misma semilla y solo comparten la lista de decisiones (L), siempre entera: si se pierde un envío, el siguiente lo arregla.
 let sala=null,uid=get('aj-uid',''),bus=null,cod='';const hecho=new Set(get('aj-hecho',[]));
@@ -539,7 +548,7 @@ function arranca(g,l,a){bus=null;tut=0;mu=null;ponCF(1);autos=0;net={g:structure
  di({u:uid,n:get('aj-yo','')||'',e:'juega',g:net.g,l:L});ov('');if(a){vista=hum(0)?0:1;show('game');bucle()}else empieza(G.p.map(p=>({...p})),G)}
 function sal(){bus=null;if(!net&&!sala)return;net=null;rs=null;L=[];di({e:'fuera'})}
 function cuelga(){sala?.fin();sala=null;cod='';if(location.hash)history.replaceState(null,'',location.pathname)}
-let invi=0,t0=0;const V=10;
+let invi=0,t0=0;const V=11;
 const pend=()=>gente().filter(p=>p.vivo&&p.presence.e==='espera');let acep=new Set,noo=new Set;
 // El jefe sale al azar entre quienes menos veces lo han sido en esta sala
 function sorteaJefe(us){const k=get('aj-jefes',0),h=k&&k.c===cod?k.n:{},m=Math.min(...us.map(u=>h[u]||0)),o=us.filter(u=>(h[u]||0)===m),j=o[Math.random()*o.length|0];put('aj-jefes',{c:cod,n:{...h,[j]:(h[j]||0)+1}});return j}
@@ -556,15 +565,16 @@ async function entra(c,inv){const gu=get(ON,0);if(gu&&gu.c!==c)put(ON,null);tok+
  if(!sala){espera('Conectando...');let s;try{s=await canal(c)}catch{if(cod===c)espera('No se puede conectar. Comprueba que tienes internet y vuelve a intentarlo.');return}if(cod!==c||sala)return s.fin();sala=s;s.onPeers(oye);}
  di({u:uid,n:get('aj-yo','')||'',e:'espera',g:null,l:null,a:null,gan:null,mg:null,ml:null,mo:null,h:inv?null:1,ac:inv?null:[...acep],no:inv?null:[]});oye()}
 const lejos=()=>entra(cod||b64(crypto.getRandomValues(new Uint8Array(12))),cod?invi:0);
-async function sigue(){const a=get(ON,0);if(!a)return home();await entra(a.c,get('aj-host','')===a.c?0:1);if(net||mu||!sala)return;if(a.mu)return arrancaM(a.g,a.lm,1);const b=get(ON,0);if(b)arranca(b.g,[],b),oye()}
-$('ln').oninput=()=>{put('aj-yo',$('ln').value.trim());if(sala&&bus){di({n:$('ln').value.trim()});espera()}};$('lb').onclick=()=>{put(ON,null);home()};$('gon').onclick=()=>lejos();
+async function sigue(){const a=get(ON,0);if(!a)return home();if(a.loc)return arrancaM(a.g,a.lm,1,1);await entra(a.c,get('aj-host','')===a.c?0:1);if(net||mu||!sala)return;if(a.mu)return arrancaM(a.g,a.lm,1);const b=get(ON,0);if(b)arranca(b.g,[],b),oye()}
+$('ln').oninput=()=>{put('aj-yo',$('ln').value.trim());if(sala&&bus){di({n:$('ln').value.trim()});espera()}};$('lb').onclick=()=>{put(ON,null);home();show('crear')};$('gon').onclick=()=>lejos();
 const NOM=['Carmen','Paco','Lola','Toni','Nati','Iker'];
-function prep(t){rival=t;show('set');$('nom').value=get('aj-yo','')||'';$('otro').hidden=t==='m';ps()}
+function prep(t){rival=t;show('set');$('nom').value=get('aj-yo','')||'';$('otro').hidden=t==='m';$('cuan').hidden=t!=='m';ps();pn()}
+let nj=2;function pn(){$('njs').innerHTML=[2,3,4,5].map(n=>`<button class="${n===nj?'p':''}" aria-pressed="${n===nj}" data-n="${n}">${n}</button>`).join('');$('njx').textContent=nj===2?'Un trabajador contra un jefe':`Un jefe contra ${nj-1} trabajadores. Gana el primero que se vaya`;$('njs').querySelectorAll('button').forEach(b=>b.onclick=()=>{nj=+b.dataset.n;pn()})}
 function ps(){$('seats').innerHTML=[['work','Trabajador','Invierte y vete antes de que acabe el año'],['trama','Jefe','Pon trabas para que no se vaya']].map((x,i)=>`<button class="rol ${rol===i?'p':''}" data-i="${i}" aria-pressed="${rol===i}">${art(x[0])}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('');$('seats').querySelectorAll('button').forEach(b=>b.onclick=()=>{rol=+b.dataset.i;ps()})}
-$('go').onclick=()=>{const t=$('nom').value.trim();put('aj-yo',t);const y={nom:esc(t)||'Jugador 1',tipo:'h'},o={nom:rival==='m'?NOM.filter(a=>a!==y.nom)[Math.random()*5|0]:esc($('nom2').value.trim())||'Jugador 2',tipo:rival};empieza(rol?[o,y]:[y,o])};
-$('sb').onclick=home;$('g2').onclick=()=>prep('m');$('g3').onclick=()=>prep('h');$('tuto').onclick=()=>tutorial(0);$('tutj').onclick=()=>tutorial(1);
+$('go').onclick=()=>{const t=$('nom').value.trim();put('aj-yo',t);if(rival==='m'&&nj>2)return contraM(nj,rol);const y={nom:esc(t)||'Jugador 1',tipo:'h'},o={nom:rival==='m'?NOM.filter(a=>a!==y.nom)[Math.random()*5|0]:esc($('nom2').value.trim())||'Jugador 2',tipo:rival};empieza(rol?[o,y]:[y,o])};
+$('sb').onclick=()=>show('crear');$('g2').onclick=()=>prep('m');$('g3').onclick=()=>prep('h');$('tuto').onclick=()=>tutorial(0);$('tutj').onclick=()=>tutorial(1);
 const vuelve=()=>{rs=null;G=get(SV,0);if(!G)return home();show('game');ov('');vista=solo()?+hum(1):-1;if(vista<0)vista=0;bucle()};
-$('quit').onclick=()=>{const r=mu?'':net?G.p.filter((p,j)=>!hum(j)).map(p=>p.nom).join(' y '):'';$('sal').innerHTML=`<div class="sh"><h2>${tut?'¿Salir del tutorial?':'¿Abandonar la partida?'}</h2>${tut?'':`<p>${mu?'La máquina seguirá por ti. ':net?`Ganará ${r}. `:''}No podrás volver a ella.</p>`}<button class="p" id="s1">${tut?'Sí, salir':'Sí, abandonar'}</button><button class="o" id="s0">No, seguir jugando</button></div>`;$('sal').hidden=false;$('s1').onclick=()=>{$('sal').hidden=true;abandona()};$('s0').onclick=()=>$('sal').hidden=true};
+$('quit').onclick=()=>{const r=mu?'':net?G.p.filter((p,j)=>!hum(j)).map(p=>p.nom).join(' y '):'';$('sal').innerHTML=`<div class="sh"><h2>${tut?'¿Salir del tutorial?':'¿Abandonar la partida?'}</h2>${tut?'':`<p>${mu?mu.loc?'':'La máquina seguirá por ti. ':net?`Ganará ${r}. `:''}No podrás volver a ella.</p>`}<button class="p" id="s1">${tut?'Sí, salir':'Sí, abandonar'}</button><button class="o" id="s0">No, seguir jugando</button></div>`;$('sal').hidden=false;$('s1').onclick=()=>{$('sal').hidden=true;abandona()};$('s0').onclick=()=>$('sal').hidden=true};
 
 // ---------- Contador de tiempo (solo cuando cada uno juega en su móvil) ----------
 const TM=window.TIEMPO||1;let cr=null,autos=0;
@@ -579,8 +589,9 @@ const plazo=(k,s,pide,def,maq)=>new Promise(r=>{let ya=0;const f=(d,a)=>{if(ya)r
 let mu=null;const COL=['#d9962a','#3f9fb0','#9a6bc4','#d0604f'];
 const valeMG=g=>g&&typeof g.id==='string'&&g.v===V&&Number.isInteger(g.sd)&&Array.isArray(g.pl)&&g.pl.length>2&&g.pl.length<6&&g.pl.every(x=>Array.isArray(x)&&typeof x[0]==='string')&&g.pl.some(x=>x[0]===uid),valeL=l=>l&&Number.isInteger(l.t)&&Array.isArray(l.x);
 const rehaz=x=>{const m=nuevoM(mu.n,mu.g.sd);for(const e of x)aplica(m,e[1],e[2]);return m};
-const nomM=i=>mu.nom[i],yoM=i=>i===mu.yo,guM=()=>put(ON,{mu:1,g:mu.g,lm:mu.lm,c:cod,at:Date.now()});
-function arrancaM(g,lm,sigue){bus=null;tut=0;net=null;const n=g.pl.length-1;ponCF(n);mu={g,n,nom:g.pl.map(x=>nomb(x[1])),yo:g.pl.findIndex(x=>x[0]===uid),lm:structuredClone(lm),out:[],ido:new Set,ids:new Set,sM:-1,t0:Date.now(),sin:0,reps:[],nov:''};
+const nomM=i=>mu.nom[i],yoM=i=>i===mu.yo,guM=()=>put(ON,{mu:1,loc:mu.loc,g:mu.g,lm:mu.lm,c:cod,at:Date.now()});
+// loc: contra la máquina, sin conexión. Este móvil ordena y juega por todos los demás
+function arrancaM(g,lm,sigue,loc){bus=null;tut=0;net=null;const n=g.pl.length-1;ponCF(n);mu={g,n,loc:loc?1:0,nom:g.pl.map(x=>nomb(x[1])),yo:g.pl.findIndex(x=>x[0]===uid),lm:structuredClone(lm),out:[],ido:new Set,ids:new Set,sM:-1,t0:Date.now(),sin:0,reps:[],nov:''};
  // Dos personas con el mismo nombre: se numeran
  mu.nom=mu.nom.map((x,i)=>mu.nom.indexOf(x)!==i?`${x.slice(0,8)} ${i+1}`:x);
  mu.lm.x.forEach(e=>mu.ids.add(e[0]));mu.X=rehaz(mu.lm.x);mu.M=nuevoM(n,g.sd);mu.K=0;if(sigue||mu.lm.x.length)while(mu.K<mu.lm.x.length){const e=mu.lm.x[mu.K++],r=aplica(mu.M,e[1],e[2]);if(r?.rep)mu.reps.push(r.rep)}
@@ -593,12 +604,12 @@ function adopta(l){const a=mu.lm,b=structuredClone(l);if(!(b.t>a.t||b.t===a.t&&b
  if(i<mu.K){mu.M=rehaz(b.x);mu.K=b.x.length;mu.fir=''}guM()}
 function oyeM(){for(const p of gente()){const q=p.presence,j=mu.g.pl.findIndex(x=>x[0]===p.id);if(j<0)continue;if(q.a===mu.g.id&&!mu.ido.has(j)){mu.ido.add(j);mu.nov=`${nomM(j)} se ha ido. Sigue la máquina por ${j===mu.n?'el jefe':'él'}`;mu.fir=''}if(q.mg?.id===mu.g.id&&valeL(q.ml))adopta(q.ml)}ticM()}
 // Cada cuarto de segundo: si este móvil es el que ordena, recoge lo de todos y suple a quien falta
-function ticM(){if(!mu||mu.fin||!sala)return;const g=mu.g,now=Date.now(),on=j=>j===mu.yo||!mu.ido.has(j)&&esta(g.pl[j][0]),k=g.pl.findIndex(x=>x[0]===mu.lm.by);
+function ticM(){if(!mu||mu.fin||!sala&&!mu.loc)return;const g=mu.g,now=Date.now(),on=j=>j===mu.yo||!mu.loc&&!mu.ido.has(j)&&esta(g.pl[j][0]),k=g.pl.findIndex(x=>x[0]===mu.lm.by);
  if(k!==mu.yo){if(on(k)){mu.sin=0;return}mu.sin||=now;const r=g.pl.findIndex((_,j)=>on(j));if(r!==mu.yo||!sala.on()||now-mu.sin<(mu.ido.has(k)?600:20000*TM))return;mu.lm={t:mu.lm.t+1,by:uid,x:mu.lm.x};mu.sin=0;di({ml:mu.lm})}
  const X=mu.X;let c=0;if(mu.sM!==X.s){mu.sM=X.s;mu.t0=now}
  const mete=(i,j,d,z)=>{if(mu.ids.has(i)||!valeM(X,j,d))return;const e=[i,j,structuredClone(d),z|0];aplica(X,j,e[2]);mu.ids.add(i);mu.lm.x.push(e);c=1};
  for(let j=0;j<=mu.n;j++){if(mu.ido.has(j))continue;const o=j===mu.yo?mu.out:(q=>q?.g===g.id&&Array.isArray(q.o)?q.o:[])(gente().find(p=>p.id===g.pl[j][0])?.presence.mo);for(const x of o)if(x.s===X.s)mete(x.i,j,x.d,x.z)}
- if(mu.sM===X.s&&sala.on()){const w=(now-mu.t0)/TM;for(const j of faltan(X)){const u=mu.lm.x.filter(e=>e[1]===j).slice(-2),dos=u.length===2&&u.every(e=>e[3]===2),li=mu.ido.has(j)?1500:!on(j)?(dos?5000:45000):165000;if(w<li)continue;const s=X.s,d=j===mu.n&&X.f==='juega'&&iaGastaM(X,.1)||iaM(X,j,.1);mete('m'+mu.lm.t+'.'+mu.lm.x.length,j,d,2);if(X.s!==s)break}}
+ if(mu.sM===X.s&&(mu.loc||sala.on())){const w=(now-mu.t0)/TM;for(const j of faltan(X)){const u=mu.lm.x.filter(e=>e[1]===j).slice(-2),dos=u.length===2&&u.every(e=>e[3]===2),li=mu.loc?j===mu.yo?1e12:700+450*(j+1):mu.ido.has(j)?1500:!on(j)?(dos?5000:45000):165000;if(w<li)continue;const s=X.s,d=j===mu.n&&X.f==='juega'&&iaGastaM(X,mu.loc?.02:.1)||iaM(X,j,mu.loc&&j!==mu.n?.12:.1);mete('m'+mu.lm.t+'.'+mu.lm.x.length,j,d,2);if(X.s!==s)break}}
  if(c){mu.lm={...mu.lm};di({ml:mu.lm});guM();ticM()}}
 setInterval(()=>mu&&ticM(),300);
 
@@ -628,12 +639,12 @@ function pideJM(r){const m=mu.M,n=nca(m),sel=new Set(),D=vivos(m).filter(i=>m.ws
  $('mk').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,d=k==='doble',p=d?CF.dob:M[k].p,t=!d&&m.mej.includes(k),ok=!t&&m.b>=p;beep(420,.05);ov(`<div class="sh">${art(k)}<h2>${d?'Doble jugada':M[k].n}</h2><p>${d?'Este mes preparas dos de tus tres jugadas.':mon(M[k].e)+'.'}</p>${t?'<p>Ya es tuyo.</p>':`<button class="p" id="buy" ${ok?'':'disabled'}>${ok?`Comprar por ${p}${MO}`:`Te faltan ${p-m.b}${MO}`}</button>`}<button class="o" id="x">Volver</button></div>`);$('x').onclick=()=>ov('');if($('buy'))$('buy').onclick=()=>{ov('');caja();r(d?{k:'doble'}:{k:'mej',m:k})}})}
 // Una sola escena al mes para todos: qué carta era, a quién pilla y qué cambia para ti
 const HACE=w=>({work:'Trabaja',chap:'Hace una chapuza',buy:`Compra: ${C[w.it]?.n}`,planta:w.ev?V2[w.ev].n:'Se planta',aguanta:'Aguanta',dim:'Presenta su dimisión'})[w.a];
-const filaR=(w,i,sj)=>{const p=w.hs.length,l=!p&&(w.nul||['work','chap','buy'].includes(w.a)&&sj.some(x=>J[x].si));return `<div class="rf ${yoM(i)?'yo':''}"><span>${muneco(COL[i])}</span><p><b>${yoM(i)?'Tú':nomM(i)}</b>${HACE(w)}</p>${p?'<em class="m">Pillado</em>':l?'<em class="g">Se libra</em>':''}</div>`};
+const filaR=(w,i,sj)=>{const p=w.hs.length,l=!p&&(w.nul||['work','chap','buy'].includes(w.a)&&sj.some(x=>J[x].si));return `<div class="rf ${yoM(i)?'yo':''}"><span>${muneco(COL[i])}</span><p><b>${yoM(i)?'Tú':nomM(i)}</b>${HACE(w)}</p>${p?'<em class="m">Pillado</em>':l?`<em class="g">${w.nul?'Protegido':'Se libra'}</em>`:''}</div>`};
 async function revela(me,R){if(prisa())return;const y=R.ws[mu.yo],jefe=mu.yo===mu.n,n=R.ws.filter(w=>w?.hs.length).length,a=y?{...y.f0,b:0}:{},b=y?{...y.f1,b:0}:{},de=R.g.filter(x=>x.k==='mej').map(x=>M[x.m].n);
  const tuyo=jefe?`<div class="ry"><p>${R.sj.some(x=>J[x].si)?`Has pillado a <b>${n}</b> de ${R.ws.filter(Boolean).length}. `:''}<span class="nw">Presupuesto: ${R.b0} → ${R.b1}${MO}</span></p></div>`:!y?'':`<div class="ry">${chips(a,b)||'<p>Te quedas como estabas.</p>'}<p>${y.cam?`Las cámaras te han grabado: <span class="nw">pierdes ${CF.cams}${MO}.</span> `:''}${R.asc?.[mu.yo]?'Has aceptado el ascenso. ':''}${y.pa>0?`<span class="nw">Ya has pagado ${y.pa}${MO}</span> por los pasos que te faltan.`:''}${y.ve?.length?` No llegabas a fin de mes: has vendido ${y.ve.map(x=>C[x].n).join(' y ')}.`:''}</p></div>`;
  ov(`<div class="esc rev"><div class="rc">${R.sj.map(x=>`<div>${art(x)}<p><b>${J[x].n}</b>${mon(J[x].e)}</p></div>`).join('')}</div>${R.en?`<p class="re2">${R.en.q}${MO} de <b>${nomM(R.en.p)}</b> pasan a <b>${nomM(R.en.u)}</b></p>`:''}<div class="rr">${R.ws.map((w,i)=>w?filaR(w,i,R.sj):'').join('')}</div>${de.length?`<p class="re2">El jefe estrena: <b>${de.join(' y ')}</b></p>`:''}${tuyo}<small>Toca para seguir</small></div>`);
  const mal=!jefe&&y?.hs.length;mal?(beep(220,.2,'sawtooth'),beep(165,.35,'sawtooth',.16)):beep(jefe&&n?660:420,.1);if(mal)try{navigator.vibrate?.(60)}catch{}
- await new Promise(r=>{salta=r;setTimeout(r,25000*TM);setTimeout(()=>{if(salta===r)$('ov').onclick=r},500)});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
+ await new Promise(r=>{salta=r;if(!mu.loc)setTimeout(r,25000*TM);setTimeout(()=>{if(salta===r)$('ov').onclick=r},500)});$('ov').onclick=null;if(me!==tok)return 1;ov('')}
 // Lo importante (plantarse, dimitir, volver) lo ve todo el mundo; lo demás va en la escena del mes
 async function cuentaM(me,R){const G0=G,con=async(i,e)=>{G=ver(mu.M,i);G.p=[{nom:nomM(i)},{nom:nomM(mu.n)}];for(const x of cuenta(e))if(await escena(me,x))return 1};
  for(const [i,e] of Object.entries(R.ev||{}))if(await con(+i,{t:'evento',id:e}))return 1;
@@ -647,24 +658,37 @@ async function bucleM(nueva){const me=++tok,N=mu.n,jefe=mu.yo===N;mu.fir='';pint
    if(r?.gasto){const d=r.gasto;mu.nov=d.k==='mej'?`El jefe compra: ${M[d.m].n.toLowerCase()}`:d.k==='doble'?'¡Cuidado! El jefe prepara DOS jugadas':`El jefe atranca la puerta a ${nomM(d.w)}`;if(!jefe)beep(300,.1)}
    if(r?.rep){paraC();ov('');mu.reps.push(r.rep);mu.nov='';if(await cuentaM(me,r.rep))return;mu.fir=''}continue}
   if(m.fin)return finalM(me);
-  if(mu.g.pl.every((x,j)=>j===mu.yo||mu.ido.has(j))){mu.fin=1;paraC();hecho.add(mu.g.id);put('aj-hecho',[...hecho].slice(-20));put(ON,null);ov('<div class="sh big"><h2>Se han ido todos</h2><p>Has ganado la partida.</p><button class="p" id="x">Menú</button></div>');$('x').onclick=home;return}
+  if(!mu.loc&&mu.g.pl.every((x,j)=>j===mu.yo||mu.ido.has(j))){mu.fin=1;paraC();hecho.add(mu.g.id);put('aj-hecho',[...hecho].slice(-20));put(ON,null);ov('<div class="sh big"><h2>Se han ido todos</h2><p>Has ganado la partida.</p><button class="p" id="x">Menú</button></div>');$('x').onclick=home;return}
   const s=m.s,toca=faltan(m).includes(mu.yo),pen=mu.out.find(o=>o.s===s&&!mu.ids.has(o.i));
   if(pen&&mu.X.s===s&&!valeM(mu.X,mu.yo,pen.d)){mu.out=mu.out.filter(o=>o!==pen);continue}
   const fir=[s,toca&&!pen,m.b,m.mej.length,m.dob,m.ws.map(g=>g.tr),faltan(m),jefe?0:ver(m,mu.yo).ver&&m.sj,mu.nov].join('|');
   if(fir!==mu.fir&&(!$('ov').classList.contains('on')||!(toca&&!pen))){const q=$('ov').classList.contains('on'),z=(q=>q&&getComputedStyle(q).display!=='none'?scrollY:0)($('game'));mu.fir=fir;if(!q){pintaM();
    if(toca&&!pen){const r=d=>{autos=0;paraC();enviaM(s,d);mu.fir=''},f=m.f,g=G,seg=f!=='juega'?30:jefe||m.r===1?90:60;
     const def=()=>jefe?{k:'juega',c:f==='chiva'?m.sj:shuf([...m.mano]).slice(0,nca(m))}:f==='ev'?{e:m.ws[mu.yo].op[0]}:f==='asc'?{si:0}:{a:m.ws[mu.yo].d?'aguanta':'work'};
-    crono(mu.g.id+s,autos>1?6:seg,()=>{ov('');const d=autos>1?iaM(mu.X,mu.yo):def();autos++;enviaM(s,d,1);mu.fir=''});
+    if(!mu.loc)crono(mu.g.id+s,autos>1?6:seg,()=>{ov('');const d=autos>1?iaM(mu.X,mu.yo):def();autos++;enviaM(s,d,1);mu.fir=''});
     if(f==='juega')jefe?pideJM(r):pideT(r);else if(f==='chiva'){G={...ver(m,m.chi.w),blk:0,chi:m.chi.t,sj:m.sj};G.p=[{nom:nomM(m.chi.w)},{nom:nomM(N)}];pideC(r)}else if(f==='ev')pideE(e=>r({e}));else pideA(x=>r({si:x}))}
    else{if(m.f==='juega'&&!jefe&&!G.fuera&&m.mano.length)$('zona').innerHTML=`<div class="tj">${m.mano.map(i=>cartaJ(i,0)).join('')}</div>`;esperaM()}toca3();scrollTo(0,z)}}
   await new Promise(r=>setTimeout(r,120))}}
-async function finalM(me){const m=mu.M,w=m.fin.w,N=mu.n,jg=w[0]===N;mu.fin=1;paraC();const ns=w.map(nomM).join(' y '),yo=w.includes(mu.yo);
+async function finalM(me){const m=mu.M,w=m.fin.w,N=mu.n,jg=w[0]===N;mu.fin=1;paraC();const jefeyo=mu.yo===N,ns=w.map(nomM).join(' y '),yo=w.includes(mu.yo);
  if(!jg){if(await escena(me,{id:'dimite',h:`¿Aguanta ${ns}?`,p:'Último día del mes. Hacen cuentas delante de todos.'}))return;if(await escena(me,{id:'dimite',h:'Dimisión aceptada',p:`${ns} se va. ${nomM(N)} se queda sin palabras, y los demás, mirando.`,sello:'ACEPTADA',bien:1,son:[[523],[659],[784],[1046]]}))return}
  else if(await escena(me,{id:'reloj',h:'Se acabó el año',p:`Todos siguen en su mesa. ${nomM(N)} les regala un reloj, para que no lleguen tarde.`,mal:mu.yo!==N}))return;
  hecho.add(mu.g.id);put('aj-hecho',[...hecho].slice(-20));put(ON,null);
  (yo?[523,659,784,1046,1318]:[392,330,262]).forEach((f,i)=>beep(f,.35,'triangle',i*.15));const o=[...m.ws.keys()].sort((a,b)=>w.includes(b)-w.includes(a)||fijo(m.ws[b])-fijo(m.ws[a]));
- ov(`<div class="fin ${jg?'fj':'ft'}" id="end">${jg?'':Array.from({length:26},(_,i)=>`<i class="cf" style="left:${i*3.9}%;background:${['#e9b949','#faf6ec','#7fcfa6','#b23a2e'][i%4]};animation-delay:${(i*37%20)/10}s"></i>`).join('')}<span class="gn">${yo?'Has ganado':'Gana '+ns}</span><h2>${jg?'Hasta el lunes':'¡Adiós, jefe!'}</h2>${jg?art('reloj'):'<img src="img/portada.jpg" alt="">'}<div class="rr ro">${o.map(i=>`<div class="rf ${yoM(i)?'yo':''}"><span>${muneco(COL[i],w.includes(i))}</span><p><b>${nomM(i)}</b>${w.includes(i)?`Se va en el mes ${Math.min(m.fin.r,12)}`:(q=>q>0?`A ${pasos(q)} de la puerta`:'En la puerta, pero sin salir')(-fijo(m.ws[i]))}</p></div>`).join('')}</div><button class="p" id="rv">Revancha</button><button id="mn" class="o">Menú</button></div>`);
- $('rv').onclick=()=>{mu=null;ponCF(1);lejos()};$('mn').onclick=home}
+ ov(`<div class="fin ${jg?'fj':'ft'}" id="end">${jg?'':Array.from({length:26},(_,i)=>`<i class="cf" style="left:${i*3.9}%;background:${['#e9b949','#faf6ec','#7fcfa6','#b23a2e'][i%4]};animation-delay:${(i*37%20)/10}s"></i>`).join('')}<span class="gn">${yo?'Has ganado':'Gana '+ns}</span><h2>${jg?'Hasta el lunes':'¡Adiós, jefe!'}</h2>${jg?art('reloj'):'<img src="img/portada.jpg" alt="">'}<div class="rr ro">${o.map(i=>`<div class="rf ${yoM(i)?'yo':''}"><span>${muneco(COL[i],w.includes(i))}</span><p><b>${nomM(i)}</b>${w.includes(i)?`Se va en el mes ${Math.min(m.fin.r,12)}`:(q=>q>0?`A ${pasos(q)} de la puerta`:'En la puerta, pero sin salir')(-fijo(m.ws[i]))}</p></div>`).join('')}</div><button class="p" id="rv">${mu.loc?'Otra partida':'Revancha'}</button><button id="mn" class="o">Menú</button></div>`);
+ const q=mu;$('rv').onclick=()=>{if(q.loc)return contraM(q.n+1,jefeyo);mu=null;ponCF(1);lejos()};$('mn').onclick=home}
+// Contra la máquina, de 3 a 5: el jugador elige papel
+function contraM(k,jefe){const yo=[uid,get('aj-yo','')||'Jugador 1'],b=NOM.filter(x=>x.toLowerCase()!==yo[1].toLowerCase()).map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).slice(0,k-1).map((x,i)=>['m'+i,x[1]]);arrancaM({id:Date.now().toString(36),sd:Math.random()*2**31|0,v:V,pl:jefe?[...b,yo]:[yo,...b]},{t:1,by:uid,x:[]},0,1)}
+
+// ---------- Glosario ----------
+const PAL=[['edificio','Pasos','Lo que te falta para llegar a la puerta. Se avanza comprando inversiones.'],['mes','Pagar cada mes','Cada paso que te falta cuesta 1¤ al mes. Cuanto más cerca de la puerta, menos pagas.'],['work','Trabajar',`Ganas ${CF1.sueldo}¤. El jefe también gana. Si te pilla, cobras la mitad o un mes tarde.`],['chapuza','Chapuza',`Un trabajo por tu cuenta. Ganas ${CF1.chap}¤ y el jefe nada. Si te pilla, no cobras.`],['planta','Hartazgo','Sube cuando el jefe te pilla o te hace una faena. Con 3 puedes plantarte.'],['planta','Plantarse','Salen dos sucesos al azar y eliges uno. Casi siempre te ayudan. El hartazgo vuelve a 0.'],['dimite','Dimitir','Solo si has llegado a la puerta. Después tienes que aguantar un mes entero. Si sigues en la puerta, te vas y ganas.'],['reloj','Última ronda','Quien dimite en el mes 12 aguanta un mes más. El resto se queda.'],['embargo','Embargo','Si no te llega para pagar, vendes una inversión a mitad de precio y retrocedes.'],['trama','Presupuesto del jefe','Su dinero. Lo gana cuando alguien trabaja. Con él compra mejoras, dobles jugadas o atranca la puerta.'],['doble','Doble jugada',`El jefe paga ${CF1.dob}¤ y ese mes juega dos cartas.`],['traba','Atrancar la puerta',`Cuando alguien ha dimitido, el jefe puede alejarle la puerta un paso. Cuesta ${CF1.tras.join('¤, ')}¤: cada vez más.`]];
+const GLO=[['Palabras',()=>PAL.map(([a,n,e])=>filaG(a,n,e))],
+ ['Cartas del jefe',()=>Object.keys(J).map(i=>{const x=SI[J[i].si];return filaG(i,J[i].n,J[i].e+(i==='ench'?'. Solo sale con 3 jugadores o más':''),`<span class="et" style="background:var(--${x?x[1]:'re'})">${x?'Contra '+x[0]:'Siempre'}</span>`,J[i].H>0?`Hartazgo +${J[i].H}`:'')}),'El jefe tiene tres cartas cada mes y juega una en secreto. «Contra» quiere decir que solo funciona si haces eso.'],
+ ['Mejoras',()=>Object.keys(M).map(i=>filaG(i,M[i].n,M[i].e+(i==='contable'?`. Con 4 o 5 jugadores, ${MU[3].conta}¤ en vez de ${MU[3].saca}¤`:''),'',`Cuesta ${M[i].p}¤`)),'El jefe las compra una vez y le duran toda la partida.'],
+ ['Sucesos',()=>Object.keys(V2).map(i=>filaG(i,V2[i].n,V2[i].e)),'Lo que puede pasarle a un trabajador cuando se planta. Salen dos y elige uno.'],
+ ['Inversiones',()=>Object.keys(C).sort((a,b)=>C[a].v-C[b].v||C[a].c-C[b].c).map(i=>filaG(i,C[i].n,`Cuesta ${C[i].c}¤ y avanza ${pasos(C[i].v)}`)),'Cada mes hay cinco a la venta. Cuantos más pasos, más cara.']];
+const filaG=(a,n,e,t='',x='')=>`<div class="gf">${art(a)}<div>${t}<b>${n}</b><p>${mon(e)}.</p>${x?`<small>${mon(x)}</small>`:''}</div></div>`.replace('..</p>','.</p>');
+function glosario(k=0){ponCF(1);show('glo');$('gt').innerHTML=GLO.map((x,i)=>`<button class="${i===k?'p':''}" aria-pressed="${i===k}" data-g="${i}">${x[0]}</button>`).join('');$('gt').querySelectorAll('button').forEach(b=>b.onclick=()=>glosario(+b.dataset.g));$('gt').querySelector('.p').scrollIntoView({inline:'center',block:'nearest'});$('gl').innerHTML=(GLO[k][2]?`<p>${GLO[k][2]}</p>`:'')+GLO[k][1]().join('')}
+$('bglo').onclick=()=>glosario(0);$('gx').onclick=home;$('gc').onclick=()=>show('crear');$('cx').onclick=home;
 // ---------- Tutorial ----------
 const vis=q=>[...document.querySelectorAll(q)].find(e=>e.getClientRects().length);
 // Partidas con guion. Cada entrada es un mes: m, las tres jugadas; j, la que elige el jefe; t, lo que hace el trabajador; e, su suceso
